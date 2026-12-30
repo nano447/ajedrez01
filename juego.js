@@ -55,10 +55,34 @@ function codigoAleatorio() {
   return codigo;
 }
 
+// Servidores que ayudan a que dos teléfonos se encuentren aunque estén en redes distintas
+// (STUN = "¿cuál es mi dirección?", TURN = "puente" cuando la conexión directa no se puede)
+const OPCIONES_PEER = {
+  config: {
+    iceServers: [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: "stun:stun1.l.google.com:19302" },
+      { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
+      { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
+      { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
+    ]
+  }
+};
+
+// Si el teléfono se va a otra app (por ejemplo WhatsApp para mandar el código),
+// la sala se "duerme". Esto la despierta sola.
+function mantenerViva(p) {
+  p.on("disconnected", () => { if (!p.destroyed) setTimeout(() => p.reconnect(), 500); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && p.disconnected && !p.destroyed) p.reconnect();
+  });
+}
+
 function crearSala() {
   const codigo = codigoAleatorio();
   $("estadoMenu").textContent = "Creando sala...";
-  peer = new Peer(PREFIJO + codigo);
+  peer = new Peer(PREFIJO + codigo, OPCIONES_PEER);
+  mantenerViva(peer);
   peer.on("open", () => {
     miColor = "w"; // quien crea la sala juega con blancas
     mostrarPartida(codigo);
@@ -68,23 +92,39 @@ function crearSala() {
     if (conexion) { c.close(); return; } // la sala ya está llena
     prepararConexion(c);
   });
-  peer.on("error", (e) => $("estadoMenu").textContent = "Error: " + e.type + ". Intenta otra vez.");
+  peer.on("error", (e) => {
+    if (e.type === "unavailable-id") { peer.destroy(); crearSala(); return; } // código repetido: hace otro
+    if (e.type === "network" || e.type === "server-error" || e.type === "socket-error") return; // se reconecta solo
+    $("estadoMenu").textContent = "Error: " + e.type + ". Intenta otra vez.";
+  });
 }
 
 function unirseSala() {
-  const codigo = $("codigoInput").value.trim().toUpperCase();
+  // limpia el código: quita espacios y signos, y pasa a mayúsculas
+  const codigo = $("codigoInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-6);
   if (codigo.length !== 6) { $("estadoMenu").textContent = "El código tiene 6 letras."; return; }
   $("estadoMenu").textContent = "Conectando...";
-  peer = new Peer();
+  if (peer) peer.destroy();
+  conexion = null;
+  peer = new Peer(OPCIONES_PEER);
+  // si en 20 segundos no conecta, avisamos en vez de quedarnos esperando para siempre
+  const espera = setTimeout(() => {
+    if (!conexion || !conexion.open) {
+      $("estadoMenu").textContent = "No se pudo conectar. Pide a tu amigo que deje abierta la página con la sala y toca Unirse otra vez.";
+      peer.destroy();
+    }
+  }, 20000);
   peer.on("open", () => {
     const c = peer.connect(PREFIJO + codigo, { reliable: true });
+    c.on("open", () => clearTimeout(espera));
     miColor = "b"; // quien se une juega con negras
     prepararConexion(c, codigo);
   });
   peer.on("error", (e) => {
+    clearTimeout(espera);
     $("estadoMenu").textContent = e.type === "peer-unavailable"
-      ? "No existe esa sala. Revisa el código."
-      : "Error: " + e.type;
+      ? "No encuentro esa sala. Revisa el código y que tu amigo tenga la página abierta."
+      : "Error: " + e.type + ". Toca Unirse otra vez.";
   });
 }
 
