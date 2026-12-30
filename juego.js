@@ -14,6 +14,27 @@ const PREFIJO = "ajedrez-maximo-"; // para que nuestros códigos no choquen con 
 // Dibujos de las piezas: imágenes 2D (estilo "cburnett", el de Lichess)
 const DIBUJOS = { p: "♟", r: "♜", n: "♞", b: "♝", q: "♛", k: "♚" };
 const RUTA_PIEZAS = "https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/";
+// Sonidos de ajedrez reales (los de Lichess): mover, capturar, jaque y fin
+const RUTA_SONIDOS = "https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/sound/standard/";
+const SONIDOS = {};
+for (const s of ["Move", "Capture", "Check", "GenericNotify"]) {
+  SONIDOS[s] = new Audio(RUTA_SONIDOS + s + ".mp3");
+  SONIDOS[s].preload = "auto";
+}
+function sonar(nombre) {
+  const a = SONIDOS[nombre].cloneNode(); // copia para que suene aunque el anterior no termine
+  a.play().catch(() => {});
+}
+function sonidoDeJugada() {
+  const h = juego.history({ verbose: true });
+  const ultima = h[h.length - 1];
+  if (!ultima) return;
+  if (juego.isGameOver()) sonar("GenericNotify");
+  else if (juego.inCheck()) sonar("Check");
+  else if (ultima.captured) sonar("Capture");
+  else sonar("Move");
+}
+
 function imagenPieza(color, tipo) {
   const img = document.createElement("img");
   img.src = RUTA_PIEZAS + color + tipo.toUpperCase() + ".svg"; // ej: wK.svg = rey blanco
@@ -167,6 +188,7 @@ function pedirPromocion(desde, hasta) {
 
 // ---------- 6. Revisar si la partida terminó ----------
 function despuesDeJugar() {
+  sonidoDeJugada();
   dibujarTablero();
   actualizarHistorial();
   if (juego.isCheckmate()) {
