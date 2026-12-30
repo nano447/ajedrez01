@@ -127,3 +127,7 @@ input {
   justify-content: center;
 }
 #opcionesPromocion button { font-size: 2.5rem; margin: 4px; padding: 4px 12px; }
+
+/* Piezas 2D en imagen */
+.pieza { width: 88%; height: 88%; pointer-events: none; user-select: none; }
+#opcionesPromocion button .pieza { width: 48px; height: 48px; }

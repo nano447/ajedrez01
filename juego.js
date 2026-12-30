@@ -11,8 +11,17 @@ let peer = null;
 let terminada = false;
 const PREFIJO = "ajedrez-maximo-"; // para que nuestros códigos no choquen con otros
 
-// Dibujos de las piezas (letras especiales Unicode)
+// Dibujos de las piezas: imágenes 2D (estilo "cburnett", el de Lichess)
 const DIBUJOS = { p: "♟", r: "♜", n: "♞", b: "♝", q: "♛", k: "♚" };
+const RUTA_PIEZAS = "https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/";
+function imagenPieza(color, tipo) {
+  const img = document.createElement("img");
+  img.src = RUTA_PIEZAS + color + tipo.toUpperCase() + ".svg"; // ej: wK.svg = rey blanco
+  img.alt = DIBUJOS[tipo];
+  img.className = "pieza";
+  img.draggable = false;
+  return img;
+}
 
 // Atajo para buscar elementos de la página por su id
 const $ = (id) => document.getElementById(id);
@@ -105,7 +114,7 @@ function dibujarTablero() {
 
       const pieza = juego.get(nombre);
       if (pieza) {
-        div.textContent = DIBUJOS[pieza.type];
+        div.appendChild(imagenPieza(pieza.color, pieza.type));
         div.classList.add(pieza.color === "w" ? "pieza-blanca" : "pieza-negra");
         if (pieza.type === "k" && pieza.color === juego.turn() && juego.inCheck()) div.classList.add("jaque");
       }
@@ -149,7 +158,7 @@ function pedirPromocion(desde, hasta) {
   caja.innerHTML = "";
   for (const tipo of ["q", "r", "b", "n"]) {
     const b = document.createElement("button");
-    b.textContent = DIBUJOS[tipo];
+    b.appendChild(imagenPieza(miColor, tipo));
     b.onclick = () => { $("promocion").classList.add("oculto"); hacerJugada({ from: desde, to: hasta, promotion: tipo }); };
     caja.appendChild(b);
   }
