@@ -66,12 +66,14 @@ input {
 #tablero {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
   width: min(92vw, 480px);
   aspect-ratio: 1;
   border: 4px solid #3b2f22;
   border-radius: 6px;
   overflow: hidden;
   user-select: none;
+  background: #769656; /* evita rayitas entre casillas */
 }
 
 .casilla {
@@ -81,11 +83,14 @@ input {
   font-size: min(9vw, 52px);
   cursor: pointer;
   position: relative;
+  -webkit-tap-highlight-color: transparent; /* quita el recuadro borroso al tocar en el teléfono */
+  outline: none;
 }
 .clara { background: #eeeed2; }
 .oscura { background: #769656; }
 .seleccionada { background: #f6f669 !important; }
-.ultima { box-shadow: inset 0 0 0 100px rgba(255, 255, 0, 0.25); }
+.clara.ultima { background: #f5f682; }  /* última jugada, color sólido y nítido */
+.oscura.ultima { background: #b9ca43; }
 .jaque { background: #e06060 !important; }
 
 /* Puntito que muestra a dónde se puede mover */
@@ -98,7 +103,7 @@ input {
   background: rgba(0, 0, 0, 0.25);
 }
 
-.pieza-blanca { color: #ffffff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.pieza-blanca { color: #ffffff; -webkit-text-stroke: 1px #000; } /* borde fino en vez de sombra borrosa */
 .pieza-negra { color: #111111; }
 
 .acciones { margin-top: 12px; display: flex; gap: 8px; }
