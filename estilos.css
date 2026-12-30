@@ -1,0 +1,124 @@
+/* CSS = la ropa de la página: colores, tamaños y posiciones */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #1f2430;
+  color: #f2f2f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  min-height: 100vh;
+}
+
+header { text-align: center; margin-bottom: 12px; }
+h1 { margin: 0; font-size: 2rem; }
+.sub { margin: 4px 0 0; color: #b8bfd0; }
+
+.tarjeta {
+  background: #2b3140;
+  border-radius: 14px;
+  padding: 20px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.boton {
+  background: #7fa650;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.boton:hover { background: #8fb85e; }
+.boton.grande { width: 100%; padding: 14px; font-size: 1.15rem; }
+.boton.chico { padding: 6px 12px; font-size: 0.9rem; background: #4a5268; }
+
+.separador { margin: 14px 0; color: #8890a4; }
+.fila { display: flex; gap: 8px; }
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #4a5268;
+  background: #1f2430;
+  color: white;
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+.estado { min-height: 1.4em; color: #ffd479; text-align: center; }
+.oculto { display: none !important; }
+
+#partida { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; }
+.info { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+
+/* El tablero es una cuadrícula de 8 x 8 */
+#tablero {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(92vw, 480px);
+  aspect-ratio: 1;
+  border: 4px solid #3b2f22;
+  border-radius: 6px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(9vw, 52px);
+  cursor: pointer;
+  position: relative;
+}
+.clara { background: #eeeed2; }
+.oscura { background: #769656; }
+.seleccionada { background: #f6f669 !important; }
+.ultima { box-shadow: inset 0 0 0 100px rgba(255, 255, 0, 0.25); }
+.jaque { background: #e06060 !important; }
+
+/* Puntito que muestra a dónde se puede mover */
+.posible::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.pieza-blanca { color: #ffffff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.pieza-negra { color: #111111; }
+
+.acciones { margin-top: 12px; display: flex; gap: 8px; }
+.historial-titulo { margin: 14px 0 4px; color: #b8bfd0; }
+#historial {
+  columns: 2;
+  margin: 0;
+  max-height: 160px;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 300px;
+  font-family: monospace;
+}
+
+#promocion {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#opcionesPromocion button { font-size: 2.5rem; margin: 4px; padding: 4px 12px; }

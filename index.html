@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- La "cabeza" de la página: información para el navegador, no se ve en pantalla -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajedrez 1 vs 1</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- El "cuerpo": todo lo que se ve en la página -->
+  <header>
+    <h1>♞ Ajedrez 1 vs 1</h1>
+    <p class="sub">Crea una sala, comparte el código y juega con un amigo.</p>
+  </header>
+
+  <!-- Pantalla 1: el menú para crear o unirse a una sala -->
+  <section id="menu" class="tarjeta">
+    <button id="btnCrear" class="boton grande">Crear sala</button>
+    <div class="separador">o</div>
+    <div class="fila">
+      <input id="codigoInput" type="text" placeholder="Código de sala" maxlength="6" autocomplete="off">
+      <button id="btnUnirse" class="boton">Unirse</button>
+    </div>
+    <p id="estadoMenu" class="estado"></p>
+  </section>
+
+  <!-- Pantalla 2: la partida -->
+  <section id="partida" class="oculto">
+    <div class="info">
+      <span>Sala: <strong id="codigoSala">------</strong></span>
+      <button id="btnCopiar" class="boton chico">Copiar</button>
+      <span>Eres: <strong id="miColor"></strong></span>
+    </div>
+    <p id="estado" class="estado"></p>
+    <div id="tablero"></div>
+    <div class="acciones">
+      <button id="btnRendirse" class="boton chico">Rendirse</button>
+      <button id="btnRevancha" class="boton chico oculto">Revancha</button>
+    </div>
+    <p class="historial-titulo">Jugadas</p>
+    <ol id="historial"></ol>
+  </section>
+
+  <!-- Ventanita para elegir la pieza cuando un peón llega al final -->
+  <div id="promocion" class="oculto">
+    <div class="tarjeta">
+      <p>¿En qué se convierte tu peón?</p>
+      <div id="opcionesPromocion"></div>
+    </div>
+  </div>
+
+  <!-- PeerJS: conecta dos navegadores directamente para jugar en línea -->
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- Nuestro programa: las reglas, el tablero y las salas -->
+  <script type="module" src="juego.js"></script>
+</body>
+</html>
