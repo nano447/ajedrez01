@@ -154,3 +154,15 @@ input {
 /* Piezas 2D en imagen */
 .pieza { width: 88%; height: 88%; pointer-events: none; user-select: none; }
 #opcionesPromocion button .pieza { width: 48px; height: 48px; }
+
+/* Menú del robot e idioma */
+#menuRobot { margin-top: 14px; }
+.partida-activa #menuRobot { display: none; }
+.titulo-robot { margin: 0 0 12px; font-weight: 700; font-size: 1.1rem; }
+.niveles { display: flex; gap: 8px; }
+.nivel { flex: 1; padding: 12px 6px; font-size: .95rem; }
+.nivel.n1 { background: #5b9bd5; }
+.nivel.n2 { background: #e0a030; }
+.nivel.n3 { background: #d0504a; }
+.idioma { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: -6px 0 14px; color: #b8bfd0; font-size: .9rem; }
+.idioma select { background: #1f2430; color: #f2f2f2; border: 1px solid #4a5268; border-radius: 8px; padding: 6px 8px; font-size: .9rem; }

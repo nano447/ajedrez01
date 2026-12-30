@@ -63,6 +63,123 @@ function imagenPieza(color, tipo) {
 // Atajo para buscar elementos de la página por su id
 const $ = (id) => document.getElementById(id);
 
+// ---------- Idiomas: cada texto de la app en 10 idiomas ----------
+const TEXTOS = {
+  es: { nombre: "Español", sub: "Juega en línea con un amigo o contra el robot.", crear: "♟️ Crear sala", notaCrear: "Juegas con blancas y recibes un código para tu amigo.", oUnete: "o únete con un código", unirse: "Unirse", paso1: "Crea la sala", paso2: "Manda el código", paso3: "¡A jugar!", robotTitulo: "🤖 Jugar contra el robot", novato: "Novato", intermedio: "Intermedio", dificil: "Difícil", idioma: "Idioma", sala: "Sala", copiar: "Copiar", eres: "Eres", rendirse: "Rendirse", revancha: "Revancha", jugadas: "Jugadas", menu: "Menú", promocion: "¿En qué se convierte tu peón?", blancas: "Blancas", negras: "Negras", creando: "Creando sala...", comparte: "Comparte el código {c} y espera a tu rival...", codigo6: "El código tiene 6 letras.", conectando: "Conectando...", noSala: "No encuentro esa sala. Revisa el código y que tu amigo tenga la sala abierta.", rivalConectado: "¡Rival conectado!", conectado: "¡Conectado!", llena: "Esa sala ya tiene dos jugadores.", rivalRindio: "Tu rival se rindió. ¡Ganaste! 🏆", mateGano: "¡Jaque mate! Ganaste 🏆", matePerdio: "Jaque mate. Perdiste esta vez.", empate: "Empate 🤝", jaque: "¡Jaque!", teToca: "Te toca mover.", turnoRival: "Turno de tu rival...", teRendiste: "Te rendiste. ¡La próxima será!", rival: "Rival", robot: "Robot", pensando: "El robot está pensando...", cargandoRobot: "Despertando al robot..." },
+  en: { nombre: "English", sub: "Play online with a friend or against the bot.", crear: "♟️ Create room", notaCrear: "You play white and get a code for your friend.", oUnete: "or join with a code", unirse: "Join", paso1: "Create the room", paso2: "Send the code", paso3: "Play!", robotTitulo: "🤖 Play against the bot", novato: "Beginner", intermedio: "Intermediate", dificil: "Hard", idioma: "Language", sala: "Room", copiar: "Copy", eres: "You are", rendirse: "Resign", revancha: "Rematch", jugadas: "Moves", menu: "Menu", promocion: "What should your pawn become?", blancas: "White", negras: "Black", creando: "Creating room...", comparte: "Share the code {c} and wait for your opponent...", codigo6: "The code has 6 characters.", conectando: "Connecting...", noSala: "Can't find that room. Check the code and that your friend has the room open.", rivalConectado: "Opponent connected!", conectado: "Connected!", llena: "That room already has two players.", rivalRindio: "Your opponent resigned. You win! 🏆", mateGano: "Checkmate! You win 🏆", matePerdio: "Checkmate. You lost this time.", empate: "Draw 🤝", jaque: "Check!", teToca: "Your move.", turnoRival: "Opponent's turn...", teRendiste: "You resigned. Next time!", rival: "Opponent", robot: "Bot", pensando: "The bot is thinking...", cargandoRobot: "Waking up the bot..." },
+  pt: { nombre: "Português", sub: "Jogue online com um amigo ou contra o robô.", crear: "♟️ Criar sala", notaCrear: "Você joga de brancas e recebe um código para seu amigo.", oUnete: "ou entre com um código", unirse: "Entrar", paso1: "Crie a sala", paso2: "Envie o código", paso3: "Jogue!", robotTitulo: "🤖 Jogar contra o robô", novato: "Iniciante", intermedio: "Intermediário", dificil: "Difícil", idioma: "Idioma", sala: "Sala", copiar: "Copiar", eres: "Você é", rendirse: "Desistir", revancha: "Revanche", jugadas: "Lances", menu: "Menu", promocion: "Em que seu peão se transforma?", blancas: "Brancas", negras: "Pretas", creando: "Criando sala...", comparte: "Compartilhe o código {c} e espere seu adversário...", codigo6: "O código tem 6 caracteres.", conectando: "Conectando...", noSala: "Não encontrei essa sala. Confira o código e se seu amigo está com a sala aberta.", rivalConectado: "Adversário conectado!", conectado: "Conectado!", llena: "Essa sala já tem dois jogadores.", rivalRindio: "Seu adversário desistiu. Você venceu! 🏆", mateGano: "Xeque-mate! Você venceu 🏆", matePerdio: "Xeque-mate. Você perdeu desta vez.", empate: "Empate 🤝", jaque: "Xeque!", teToca: "Sua vez.", turnoRival: "Vez do adversário...", teRendiste: "Você desistiu. Na próxima!", rival: "Adversário", robot: "Robô", pensando: "O robô está pensando...", cargandoRobot: "Acordando o robô..." },
+  fr: { nombre: "Français", sub: "Joue en ligne avec un ami ou contre le robot.", crear: "♟️ Créer une salle", notaCrear: "Tu joues les blancs et tu reçois un code pour ton ami.", oUnete: "ou rejoins avec un code", unirse: "Rejoindre", paso1: "Crée la salle", paso2: "Envoie le code", paso3: "Joue !", robotTitulo: "🤖 Jouer contre le robot", novato: "Débutant", intermedio: "Intermédiaire", dificil: "Difficile", idioma: "Langue", sala: "Salle", copiar: "Copier", eres: "Tu es", rendirse: "Abandonner", revancha: "Revanche", jugadas: "Coups", menu: "Menu", promocion: "En quoi se transforme ton pion ?", blancas: "Blancs", negras: "Noirs", creando: "Création de la salle...", comparte: "Partage le code {c} et attends ton adversaire...", codigo6: "Le code a 6 caractères.", conectando: "Connexion...", noSala: "Salle introuvable. Vérifie le code et que ton ami a la salle ouverte.", rivalConectado: "Adversaire connecté !", conectado: "Connecté !", llena: "Cette salle a déjà deux joueurs.", rivalRindio: "Ton adversaire a abandonné. Tu as gagné ! 🏆", mateGano: "Échec et mat ! Tu as gagné 🏆", matePerdio: "Échec et mat. Tu as perdu cette fois.", empate: "Nulle 🤝", jaque: "Échec !", teToca: "À toi de jouer.", turnoRival: "Au tour de l'adversaire...", teRendiste: "Tu as abandonné. La prochaine fois !", rival: "Adversaire", robot: "Robot", pensando: "Le robot réfléchit...", cargandoRobot: "Le robot se réveille..." },
+  de: { nombre: "Deutsch", sub: "Spiele online mit einem Freund oder gegen den Bot.", crear: "♟️ Raum erstellen", notaCrear: "Du spielst Weiß und bekommst einen Code für deinen Freund.", oUnete: "oder mit Code beitreten", unirse: "Beitreten", paso1: "Raum erstellen", paso2: "Code senden", paso3: "Spielen!", robotTitulo: "🤖 Gegen den Bot spielen", novato: "Anfänger", intermedio: "Mittel", dificil: "Schwer", idioma: "Sprache", sala: "Raum", copiar: "Kopieren", eres: "Du bist", rendirse: "Aufgeben", revancha: "Revanche", jugadas: "Züge", menu: "Menü", promocion: "Wozu wird dein Bauer?", blancas: "Weiß", negras: "Schwarz", creando: "Raum wird erstellt...", comparte: "Teile den Code {c} und warte auf deinen Gegner...", codigo6: "Der Code hat 6 Zeichen.", conectando: "Verbinde...", noSala: "Raum nicht gefunden. Prüfe den Code und ob dein Freund den Raum offen hat.", rivalConectado: "Gegner verbunden!", conectado: "Verbunden!", llena: "Dieser Raum hat schon zwei Spieler.", rivalRindio: "Dein Gegner hat aufgegeben. Du gewinnst! 🏆", mateGano: "Schachmatt! Du gewinnst 🏆", matePerdio: "Schachmatt. Diesmal verloren.", empate: "Remis 🤝", jaque: "Schach!", teToca: "Du bist dran.", turnoRival: "Gegner ist dran...", teRendiste: "Du hast aufgegeben. Nächstes Mal!", rival: "Gegner", robot: "Bot", pensando: "Der Bot denkt nach...", cargandoRobot: "Bot wird geweckt..." },
+  it: { nombre: "Italiano", sub: "Gioca online con un amico o contro il robot.", crear: "♟️ Crea stanza", notaCrear: "Giochi con il bianco e ricevi un codice per il tuo amico.", oUnete: "o entra con un codice", unirse: "Entra", paso1: "Crea la stanza", paso2: "Invia il codice", paso3: "Gioca!", robotTitulo: "🤖 Gioca contro il robot", novato: "Principiante", intermedio: "Intermedio", dificil: "Difficile", idioma: "Lingua", sala: "Stanza", copiar: "Copia", eres: "Sei", rendirse: "Abbandona", revancha: "Rivincita", jugadas: "Mosse", menu: "Menu", promocion: "In cosa si trasforma il tuo pedone?", blancas: "Bianco", negras: "Nero", creando: "Creazione stanza...", comparte: "Condividi il codice {c} e aspetta il tuo avversario...", codigo6: "Il codice ha 6 caratteri.", conectando: "Connessione...", noSala: "Stanza non trovata. Controlla il codice e che il tuo amico abbia la stanza aperta.", rivalConectado: "Avversario connesso!", conectado: "Connesso!", llena: "Questa stanza ha già due giocatori.", rivalRindio: "Il tuo avversario ha abbandonato. Hai vinto! 🏆", mateGano: "Scacco matto! Hai vinto 🏆", matePerdio: "Scacco matto. Hai perso questa volta.", empate: "Patta 🤝", jaque: "Scacco!", teToca: "Tocca a te.", turnoRival: "Turno dell'avversario...", teRendiste: "Hai abbandonato. Alla prossima!", rival: "Avversario", robot: "Robot", pensando: "Il robot sta pensando...", cargandoRobot: "Sveglio il robot..." },
+  ru: { nombre: "Русский", sub: "Играй онлайн с другом или против робота.", crear: "♟️ Создать комнату", notaCrear: "Ты играешь белыми и получаешь код для друга.", oUnete: "или войди по коду", unirse: "Войти", paso1: "Создай комнату", paso2: "Отправь код", paso3: "Играй!", robotTitulo: "🤖 Играть против робота", novato: "Новичок", intermedio: "Средний", dificil: "Сложный", idioma: "Язык", sala: "Комната", copiar: "Копировать", eres: "Ты", rendirse: "Сдаться", revancha: "Реванш", jugadas: "Ходы", menu: "Меню", promocion: "В кого превратится пешка?", blancas: "Белые", negras: "Чёрные", creando: "Создаём комнату...", comparte: "Отправь код {c} и жди соперника...", codigo6: "В коде 6 символов.", conectando: "Подключение...", noSala: "Комната не найдена. Проверь код и что у друга открыта комната.", rivalConectado: "Соперник подключился!", conectado: "Подключено!", llena: "В этой комнате уже два игрока.", rivalRindio: "Соперник сдался. Ты победил! 🏆", mateGano: "Мат! Ты победил 🏆", matePerdio: "Мат. В этот раз ты проиграл.", empate: "Ничья 🤝", jaque: "Шах!", teToca: "Твой ход.", turnoRival: "Ход соперника...", teRendiste: "Ты сдался. В следующий раз!", rival: "Соперник", robot: "Робот", pensando: "Робот думает...", cargandoRobot: "Будим робота..." },
+  zh: { nombre: "中文", sub: "和朋友在线对弈，或挑战机器人。", crear: "♟️ 创建房间", notaCrear: "你执白棋，并获得一个给朋友的代码。", oUnete: "或用代码加入", unirse: "加入", paso1: "创建房间", paso2: "发送代码", paso3: "开始下棋！", robotTitulo: "🤖 挑战机器人", novato: "新手", intermedio: "中级", dificil: "困难", idioma: "语言", sala: "房间", copiar: "复制", eres: "你是", rendirse: "认输", revancha: "再来一局", jugadas: "着法", menu: "菜单", promocion: "你的兵要升变成什么？", blancas: "白方", negras: "黑方", creando: "正在创建房间...", comparte: "分享代码 {c}，等待对手...", codigo6: "代码为 6 个字符。", conectando: "正在连接...", noSala: "找不到该房间。请检查代码，并确认朋友的房间已打开。", rivalConectado: "对手已连接！", conectado: "已连接！", llena: "该房间已有两名玩家。", rivalRindio: "对手认输了。你赢了！🏆", mateGano: "将死！你赢了 🏆", matePerdio: "被将死。这次输了。", empate: "和棋 🤝", jaque: "将军！", teToca: "轮到你走。", turnoRival: "对手回合...", teRendiste: "你认输了。下次加油！", rival: "对手", robot: "机器人", pensando: "机器人正在思考...", cargandoRobot: "正在唤醒机器人..." },
+  hi: { nombre: "हिन्दी", sub: "दोस्त के साथ ऑनलाइन खेलें या रोबोट के खिलाफ।", crear: "♟️ कमरा बनाएँ", notaCrear: "आप सफ़ेद से खेलेंगे और दोस्त के लिए कोड मिलेगा।", oUnete: "या कोड से जुड़ें", unirse: "जुड़ें", paso1: "कमरा बनाएँ", paso2: "कोड भेजें", paso3: "खेलें!", robotTitulo: "🤖 रोबोट के खिलाफ खेलें", novato: "नौसिखिया", intermedio: "मध्यम", dificil: "कठिन", idioma: "भाषा", sala: "कमरा", copiar: "कॉपी", eres: "आप हैं", rendirse: "हार मानें", revancha: "फिर से खेलें", jugadas: "चालें", menu: "मेन्यू", promocion: "आपका प्यादा क्या बनेगा?", blancas: "सफ़ेद", negras: "काला", creando: "कमरा बन रहा है...", comparte: "कोड {c} भेजें और विरोधी का इंतज़ार करें...", codigo6: "कोड में 6 अक्षर हैं।", conectando: "जुड़ रहा है...", noSala: "कमरा नहीं मिला। कोड जाँचें और देखें कि दोस्त का कमरा खुला है।", rivalConectado: "विरोधी जुड़ गया!", conectado: "जुड़ गए!", llena: "इस कमरे में पहले से दो खिलाड़ी हैं।", rivalRindio: "विरोधी ने हार मान ली। आप जीते! 🏆", mateGano: "शह और मात! आप जीते 🏆", matePerdio: "शह और मात। इस बार आप हारे।", empate: "ड्रॉ 🤝", jaque: "शह!", teToca: "आपकी चाल।", turnoRival: "विरोधी की बारी...", teRendiste: "आपने हार मानी। अगली बार!", rival: "विरोधी", robot: "रोबोट", pensando: "रोबोट सोच रहा है...", cargandoRobot: "रोबोट जाग रहा है..." },
+  ar: { nombre: "العربية", sub: "العب عبر الإنترنت مع صديق أو ضد الروبوت.", crear: "♟️ إنشاء غرفة", notaCrear: "تلعب بالأبيض وتحصل على رمز لصديقك.", oUnete: "أو انضم برمز", unirse: "انضمام", paso1: "أنشئ الغرفة", paso2: "أرسل الرمز", paso3: "العب!", robotTitulo: "🤖 العب ضد الروبوت", novato: "مبتدئ", intermedio: "متوسط", dificil: "صعب", idioma: "اللغة", sala: "الغرفة", copiar: "نسخ", eres: "أنت", rendirse: "استسلام", revancha: "مباراة ثأرية", jugadas: "النقلات", menu: "القائمة", promocion: "إلى ماذا يتحول بيدقك؟", blancas: "الأبيض", negras: "الأسود", creando: "جارٍ إنشاء الغرفة...", comparte: "شارك الرمز {c} وانتظر خصمك...", codigo6: "الرمز من 6 خانات.", conectando: "جارٍ الاتصال...", noSala: "لم أجد هذه الغرفة. تحقق من الرمز وأن غرفة صديقك مفتوحة.", rivalConectado: "اتصل الخصم!", conectado: "تم الاتصال!", llena: "هذه الغرفة فيها لاعبان بالفعل.", rivalRindio: "استسلم خصمك. لقد فزت! 🏆", mateGano: "كش مات! لقد فزت 🏆", matePerdio: "كش مات. خسرت هذه المرة.", empate: "تعادل 🤝", jaque: "كش!", teToca: "دورك.", turnoRival: "دور الخصم...", teRendiste: "لقد استسلمت. في المرة القادمة!", rival: "الخصم", robot: "روبوت", pensando: "الروبوت يفكر...", cargandoRobot: "جارٍ إيقاظ الروبوت..." }
+};
+let idioma = (() => {
+  try { const g = localStorage.getItem("idioma"); if (g && TEXTOS[g]) return g; } catch {}
+  const n = (navigator.language || "es").slice(0, 2);
+  return TEXTOS[n] ? n : "es";
+})();
+// t("clave") devuelve el texto en el idioma elegido
+function t(clave, vars = {}) {
+  let s = (TEXTOS[idioma] && TEXTOS[idioma][clave]) || TEXTOS.es[clave] || clave;
+  for (const k in vars) s = s.replace("{" + k + "}", vars[k]);
+  return s;
+}
+// pone los textos en todos los elementos que tienen data-t="clave"
+function traducirPagina() {
+  document.documentElement.lang = idioma;
+  document.documentElement.dir = idioma === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  if (miColor) $("miColor").textContent = miColor === "w" ? t("blancas") : t("negras");
+}
+
+// ---------- Robot: Stockfish, uno de los motores de ajedrez más fuertes del mundo ----------
+// Corre dentro de tu teléfono en un "trabajador" aparte, así la página no se congela.
+const URL_STOCKFISH = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
+const NIVELES = {
+  novato:     { skill: 0,  profundidad: 1,  azar: 0.35 }, // a veces juega una jugada al azar
+  intermedio: { skill: 8,  profundidad: 6,  azar: 0 },
+  dificil:    { skill: 20, profundidad: 14, azar: 0 }
+};
+let modoRobot = null;   // null = contra persona; si no, "novato" | "intermedio" | "dificil"
+let motor = null;
+let motorListo = false;
+let pidiendo = null;     // función que recibe la jugada del motor
+
+function crearMotor() {
+  if (motor) return;
+  try {
+    const codigo = 'importScripts("' + URL_STOCKFISH + '");';
+    motor = new Worker(URL.createObjectURL(new Blob([codigo], { type: "application/javascript" })));
+    motor.onmessage = (e) => {
+      const linea = typeof e.data === "string" ? e.data : "";
+      if (linea === "uciok" || linea === "readyok") motorListo = true;
+      if (linea.startsWith("bestmove") && pidiendo) {
+        const uci = linea.split(" ")[1];
+        const f = pidiendo; pidiendo = null; f(uci);
+      }
+    };
+    motor.onerror = () => { motor = null; };
+    motor.postMessage("uci");
+    motor.postMessage("isready");
+  } catch { motor = null; }
+}
+
+// Plan B: si Stockfish no carga, un robot sencillo que busca la mejor captura
+const VALOR = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+function jugadaSencilla() {
+  const js = juego.moves({ verbose: true });
+  let mejor = js[Math.floor(Math.random() * js.length)], puntos = -99;
+  for (const m of js) {
+    const p = (m.captured ? VALOR[m.captured] : 0) + (m.san.includes("#") ? 100 : 0) + Math.random() * 0.5;
+    if (p > puntos) { puntos = p; mejor = m; }
+  }
+  return mejor;
+}
+
+function turnoDelRobot() {
+  if (!modoRobot || terminada || juego.turn() === miColor) return;
+  ponerEstado(t("pensando"));
+  const nivel = NIVELES[modoRobot];
+  const jugar = (m) => {
+    if (terminada || juego.turn() === miColor) return;
+    try { juego.move(m); } catch { juego.move(jugadaSencilla()); }
+    seleccion = null;
+    despuesDeJugar();
+  };
+  const todas = juego.moves({ verbose: true });
+  if (Math.random() < nivel.azar) { // el novato a veces se equivoca a propósito
+    setTimeout(() => jugar(todas[Math.floor(Math.random() * todas.length)]), 600);
+    return;
+  }
+  if (!motor) { setTimeout(() => jugar(jugadaSencilla()), 600); return; }
+  const respaldo = setTimeout(() => { if (pidiendo) { pidiendo = null; jugar(jugadaSencilla()); } }, 8000);
+  pidiendo = (uci) => {
+    clearTimeout(respaldo);
+    if (!uci || uci === "(none)") return;
+    const m = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
+    if (uci[4]) m.promotion = uci[4]; // si un peón corona
+    setTimeout(() => jugar(m), 300);
+  };
+  motor.postMessage("setoption name Skill Level value " + nivel.skill);
+  motor.postMessage("position fen " + juego.fen());
+  motor.postMessage("go depth " + nivel.profundidad);
+}
+
+function jugarContraRobot(nivel) {
+  modoRobot = nivel;
+  crearMotor();
+  miColor = "w";
+  rival = "robot";
+  juego.reset();
+  terminada = false;
+  mostrarPartida(null);
+  despuesDeJugar();
+}
+
+
 // ---------- 2. Salas: crear y unirse ----------
 function codigoAleatorio() {
   const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -114,27 +231,27 @@ document.addEventListener("visibilitychange", () => {
 
 function crearSala() {
   const codigo = codigoAleatorio();
-  $("estadoMenu").textContent = "Creando sala...";
+  $("estadoMenu").textContent = t("creando");
   miColor = "w"; // quien crea la sala juega con blancas
   rival = null;
   conectarBuzon(codigo, () => {
     mostrarPartida(codigo);
-    ponerEstado("Comparte el código " + codigo + " y espera a tu rival...");
+    ponerEstado(t("comparte", { c: codigo }));
   });
 }
 
 function unirseSala() {
   // limpia el código: quita espacios y signos, y pasa a mayúsculas
   const codigo = $("codigoInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-6);
-  if (codigo.length !== 6) { $("estadoMenu").textContent = "El código tiene 6 letras."; return; }
-  $("estadoMenu").textContent = "Conectando...";
+  if (codigo.length !== 6) { $("estadoMenu").textContent = t("codigo6"); return; }
+  $("estadoMenu").textContent = t("conectando");
   rival = null;
   miColor = null;
   conectarBuzon(codigo, () => {
     enviar({ tipo: "hola" });
     // si en 10 segundos nadie contesta, la sala no está abierta
     setTimeout(() => {
-      if (!rival) $("estadoMenu").textContent = "No encuentro esa sala. Revisa el código y que tu amigo tenga la sala abierta.";
+      if (!rival) $("estadoMenu").textContent = t("noSala");
     }, 10000);
   });
 }
@@ -146,7 +263,7 @@ function recibirMensaje(m) {
     if (rival && rival !== m.de) { enviar({ tipo: "llena", para: m.de }); return; }
     rival = m.de;
     enviar({ tipo: "bienvenido", para: m.de, pgn: juego.pgn(), colorRival: miColor === "w" ? "b" : "w" });
-    ponerEstado("¡Rival conectado! " + textoTurno());
+    ponerEstado(t("rivalConectado") + " " + textoTurno());
     dibujarTablero();
     return;
   }
@@ -156,11 +273,11 @@ function recibirMensaje(m) {
     miColor = m.colorRival;
     if (m.pgn) { try { juego.loadPgn(m.pgn); } catch {} }
     mostrarPartida(codigoActual);
-    ponerEstado("¡Conectado! " + textoTurno());
+    ponerEstado(t("conectado") + " " + textoTurno());
     actualizarHistorial();
     return;
   }
-  if (m.tipo === "llena") { $("estadoMenu").textContent = "Esa sala ya tiene dos jugadores."; return; }
+  if (m.tipo === "llena") { $("estadoMenu").textContent = t("llena"); return; }
 
   // --- de aquí en adelante, solo escuchamos a nuestro rival ---
   if (m.de !== rival) return;
@@ -179,7 +296,7 @@ function recibirMensaje(m) {
     seleccion = null;
     despuesDeJugar();
   } else if (m.tipo === "rendicion") {
-    terminar("Tu rival se rindió. ¡Ganaste! 🏆");
+    terminar(t("rivalRindio"));
   } else if (m.tipo === "revancha") {
     nuevaPartida(false);
   }
@@ -262,11 +379,12 @@ function despuesDeJugar() {
   actualizarHistorial();
   if (juego.isCheckmate()) {
     const gane = juego.turn() !== miColor;
-    terminar(gane ? "¡Jaque mate! Ganaste 🏆" : "Jaque mate. Perdiste esta vez.");
+    terminar(gane ? t("mateGano") : t("matePerdio"));
   } else if (juego.isDraw()) {
-    terminar("Empate 🤝");
+    terminar(t("empate"));
   } else {
-    ponerEstado((juego.inCheck() ? "¡Jaque! " : "") + textoTurno());
+    ponerEstado((juego.inCheck() ? t("jaque") + " " : "") + textoTurno());
+    if (modoRobot) turnoDelRobot();
   }
 }
 
@@ -282,7 +400,7 @@ function nuevaPartida(avisar) {
   terminada = false;
   seleccion = null;
   miColor = miColor === "w" ? "b" : "w"; // en la revancha se cambian los colores
-  $("miColor").textContent = miColor === "w" ? "Blancas" : "Negras";
+  $("miColor").textContent = miColor === "w" ? t("blancas") : t("negras");
   $("btnRevancha").classList.add("oculto");
   $("btnRendirse").classList.remove("oculto");
   if (avisar) enviar({ tipo: "revancha" });
@@ -291,7 +409,7 @@ function nuevaPartida(avisar) {
 
 // ---------- 7. Ayudantes ----------
 function textoTurno() {
-  return juego.turn() === miColor ? "Te toca mover." : "Turno de tu rival...";
+  return juego.turn() === miColor ? t("teToca") : t("turnoRival");
 }
 function ponerEstado(t) { $("estado").textContent = t; }
 
@@ -310,8 +428,13 @@ function mostrarPartida(codigo) {
   document.body.classList.add("partida-activa"); // esconde el logo grande para que quepa el tablero
   $("menu").classList.add("oculto");
   $("partida").classList.remove("oculto");
-  $("codigoSala").textContent = codigo;
-  $("miColor").textContent = miColor === "w" ? "Blancas" : "Negras";
+  // contra el robot no hay sala: mostramos el nivel del robot
+  $("infoSala").classList.toggle("oculto", !codigo);
+  $("btnCopiar").classList.toggle("oculto", !codigo);
+  $("infoRobot").classList.toggle("oculto", !!codigo);
+  if (codigo) $("codigoSala").textContent = codigo;
+  else $("nivelRobot").textContent = t("robot") + " · " + t(modoRobot);
+  $("miColor").textContent = miColor === "w" ? t("blancas") : t("negras");
   dibujarTablero();
 }
 
@@ -323,6 +446,24 @@ $("btnCopiar").onclick = () => navigator.clipboard?.writeText($("codigoSala").te
 $("btnRendirse").onclick = () => {
   if (terminada || !rival) return;
   enviar({ tipo: "rendicion" });
-  terminar("Te rendiste. ¡La próxima será!");
+  terminar(t("teRendiste"));
 };
 $("btnRevancha").onclick = () => nuevaPartida(true);
+$("btnMenu").onclick = () => location.reload(); // volver al menú
+for (const nivel of ["novato", "intermedio", "dificil"]) {
+  $("robot-" + nivel).onclick = () => { prepararAudio(); jugarContraRobot(nivel); };
+}
+// selector de idioma
+const sel = $("selIdioma");
+for (const codigo in TEXTOS) {
+  const op = document.createElement("option");
+  op.value = codigo; op.textContent = TEXTOS[codigo].nombre;
+  sel.appendChild(op);
+}
+sel.value = idioma;
+sel.onchange = () => {
+  idioma = sel.value;
+  try { localStorage.setItem("idioma", idioma); } catch {}
+  traducirPagina();
+};
+traducirPagina();

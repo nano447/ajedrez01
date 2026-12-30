@@ -17,48 +17,63 @@
       <img src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bK.svg" alt="Rey negro">
     </div>
     <h1>Ajedrez <span class="verde">1 vs 1</span></h1>
-    <p class="sub">Juega en línea con un amigo, cada uno en su teléfono.</p>
+    <p class="sub" data-t="sub"></p>
   </header>
 
   <!-- Pantalla 1: el menú para crear o unirse a una sala -->
   <section id="menu" class="tarjeta">
-    <button id="btnCrear" class="boton grande">♟️ Crear sala</button>
-    <p class="nota">Juegas con blancas y recibes un código para tu amigo.</p>
-    <div class="separador"><span>o únete con un código</span></div>
+    <label class="idioma">🌐 <span data-t="idioma"></span>
+      <select id="selIdioma"></select>
+    </label>
+    <button id="btnCrear" class="boton grande" data-t="crear"></button>
+    <p class="nota" data-t="notaCrear"></p>
+    <div class="separador"><span data-t="oUnete"></span></div>
     <div class="fila">
       <input id="codigoInput" type="text" placeholder="ABC123" maxlength="6" autocomplete="off">
-      <button id="btnUnirse" class="boton">Unirse</button>
+      <button id="btnUnirse" class="boton" data-t="unirse"></button>
     </div>
     <p id="estadoMenu" class="estado"></p>
 
     <div class="pasos">
-      <div class="paso"><b>1</b><span>Crea la sala</span></div>
-      <div class="paso"><b>2</b><span>Manda el código</span></div>
-      <div class="paso"><b>3</b><span>¡A jugar!</span></div>
+      <div class="paso"><b>1</b><span data-t="paso1"></span></div>
+      <div class="paso"><b>2</b><span data-t="paso2"></span></div>
+      <div class="paso"><b>3</b><span data-t="paso3"></span></div>
+    </div>
+  </section>
+
+  <!-- Jugar contra el robot -->
+  <section id="menuRobot" class="tarjeta">
+    <p class="titulo-robot" data-t="robotTitulo"></p>
+    <div class="niveles">
+      <button id="robot-novato" class="boton nivel n1" data-t="novato"></button>
+      <button id="robot-intermedio" class="boton nivel n2" data-t="intermedio"></button>
+      <button id="robot-dificil" class="boton nivel n3" data-t="dificil"></button>
     </div>
   </section>
 
   <!-- Pantalla 2: la partida -->
   <section id="partida" class="oculto">
     <div class="info">
-      <span>Sala: <strong id="codigoSala">------</strong></span>
-      <button id="btnCopiar" class="boton chico">Copiar</button>
-      <span>Eres: <strong id="miColor"></strong></span>
+      <span id="infoSala"><span data-t="sala"></span>: <strong id="codigoSala">------</strong></span>
+      <span id="infoRobot" class="oculto">🤖 <strong id="nivelRobot"></strong></span>
+      <button id="btnCopiar" class="boton chico" data-t="copiar"></button>
+      <span><span data-t="eres"></span>: <strong id="miColor"></strong></span>
     </div>
     <p id="estado" class="estado"></p>
     <div id="tablero"></div>
     <div class="acciones">
-      <button id="btnRendirse" class="boton chico">Rendirse</button>
-      <button id="btnRevancha" class="boton chico oculto">Revancha</button>
+      <button id="btnMenu" class="boton chico" data-t="menu"></button>
+      <button id="btnRendirse" class="boton chico" data-t="rendirse"></button>
+      <button id="btnRevancha" class="boton chico oculto" data-t="revancha"></button>
     </div>
-    <p class="historial-titulo">Jugadas</p>
+    <p class="historial-titulo" data-t="jugadas"></p>
     <ol id="historial"></ol>
   </section>
 
   <!-- Ventanita para elegir la pieza cuando un peón llega al final -->
   <div id="promocion" class="oculto">
     <div class="tarjeta">
-      <p>¿En qué se convierte tu peón?</p>
+      <p data-t="promocion"></p>
       <div id="opcionesPromocion"></div>
     </div>
   </div>
