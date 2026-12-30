@@ -13,14 +13,28 @@ body {
   min-height: 100vh;
 }
 
-header { text-align: center; margin-bottom: 12px; }
-h1 { margin: 0; font-size: 2rem; }
-.sub { margin: 4px 0 0; color: #b8bfd0; }
+/* fondo con cuadritos suaves, como un tablero */
+body {
+  background-color: #1b1f29;
+  background-image: conic-gradient(#20252f 25%, #1b1f29 0 50%, #20252f 0 75%, #1b1f29 0);
+  background-size: 56px 56px;
+}
+
+header { text-align: center; margin: 18px 0 16px; }
+.logo { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.logo img { width: 64px; height: 64px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.logo .vs { font-weight: 900; color: #7fa650; font-size: 1.1rem; letter-spacing: 2px; }
+h1 { margin: 6px 0 0; font-size: 2.2rem; font-weight: 800; }
+.verde { color: #8fc15a; }
+.sub { margin: 6px 0 0; color: #b8bfd0; }
+.partida-activa header { display: none; }
 
 .tarjeta {
   background: #2b3140;
-  border-radius: 14px;
-  padding: 20px;
+  border: 1px solid #3a4154;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  border-radius: 18px;
+  padding: 22px;
   width: 100%;
   max-width: 360px;
   text-align: center;
@@ -37,10 +51,19 @@ h1 { margin: 0; font-size: 2rem; }
   cursor: pointer;
 }
 .boton:hover { background: #8fb85e; }
-.boton.grande { width: 100%; padding: 14px; font-size: 1.15rem; }
+.boton:active { transform: translateY(2px); box-shadow: none; }
+.boton.grande {
+  width: 100%; padding: 16px; font-size: 1.25rem; border-radius: 14px;
+  box-shadow: 0 5px 0 #557a32; /* borde de abajo: parece un botón de verdad */
+}
+.nota { margin: 10px 0 0; color: #8890a4; font-size: .85rem; }
 .boton.chico { padding: 6px 12px; font-size: 0.9rem; background: #4a5268; }
 
-.separador { margin: 14px 0; color: #8890a4; }
+.separador { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; color: #8890a4; font-size: .9rem; }
+.separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: #3f4659; }
+.pasos { display: flex; justify-content: space-between; gap: 6px; margin-top: 18px; }
+.paso { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .8rem; color: #b8bfd0; }
+.paso b { width: 28px; height: 28px; border-radius: 50%; background: #3a4154; color: #8fc15a; display: grid; place-items: center; }
 .fila { display: flex; gap: 8px; }
 
 input {

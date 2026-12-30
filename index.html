@@ -9,20 +9,33 @@
 </head>
 <body>
   <!-- El "cuerpo": todo lo que se ve en la página -->
-  <header>
-    <h1>♞ Ajedrez 1 vs 1</h1>
-    <p class="sub">Crea una sala, comparte el código y juega con un amigo.</p>
+  <header id="cabecera">
+    <!-- dos reyes, uno blanco y uno negro, como logo -->
+    <div class="logo">
+      <img src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wK.svg" alt="Rey blanco">
+      <span class="vs">VS</span>
+      <img src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bK.svg" alt="Rey negro">
+    </div>
+    <h1>Ajedrez <span class="verde">1 vs 1</span></h1>
+    <p class="sub">Juega en línea con un amigo, cada uno en su teléfono.</p>
   </header>
 
   <!-- Pantalla 1: el menú para crear o unirse a una sala -->
   <section id="menu" class="tarjeta">
-    <button id="btnCrear" class="boton grande">Crear sala</button>
-    <div class="separador">o</div>
+    <button id="btnCrear" class="boton grande">♟️ Crear sala</button>
+    <p class="nota">Juegas con blancas y recibes un código para tu amigo.</p>
+    <div class="separador"><span>o únete con un código</span></div>
     <div class="fila">
-      <input id="codigoInput" type="text" placeholder="Código de sala" maxlength="6" autocomplete="off">
+      <input id="codigoInput" type="text" placeholder="ABC123" maxlength="6" autocomplete="off">
       <button id="btnUnirse" class="boton">Unirse</button>
     </div>
     <p id="estadoMenu" class="estado"></p>
+
+    <div class="pasos">
+      <div class="paso"><b>1</b><span>Crea la sala</span></div>
+      <div class="paso"><b>2</b><span>Manda el código</span></div>
+      <div class="paso"><b>3</b><span>¡A jugar!</span></div>
+    </div>
   </section>
 
   <!-- Pantalla 2: la partida -->
