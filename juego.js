@@ -1,13 +1,12 @@
 // JavaScript = el cerebro de la página: hace que las cosas pasen
 // chess.js sabe todas las reglas del ajedrez (jaque, enroque, captura al paso...)
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
+import mqtt from "https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.esm.js";
 
 // ---------- 1. Variables: cajitas donde guardamos información ----------
 const juego = new Chess();      // la partida
 let miColor = null;             // "w" (blancas) o "b" (negras)
 let seleccion = null;           // casilla que el jugador tocó
-let conexion = null;            // el "cable" con el otro jugador
-let peer = null;
 let terminada = false;
 const PREFIJO = "ajedrez-maximo-"; // para que nuestros códigos no choquen con otros
 
@@ -55,47 +54,55 @@ function codigoAleatorio() {
   return codigo;
 }
 
-// Servidores que ayudan a que dos teléfonos se encuentren aunque estén en redes distintas
-// (STUN = "¿cuál es mi dirección?", TURN = "puente" cuando la conexión directa no se puede)
-const OPCIONES_PEER = {
-  config: {
-    iceServers: [
-      { urls: "stun:stun.l.google.com:19302" },
-      { urls: "stun:stun1.l.google.com:19302" },
-      { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
-      { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
-      { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
-    ]
-  }
-};
+// ---------- Conexión entre los dos teléfonos ----------
+// Usamos un "cartero" en internet (un servidor MQTT gratis). Cada sala es un buzón:
+// los dos jugadores dejan y leen mensajes en el buzón "ajedrez-maximo/CODIGO".
+// Funciona con WiFi o con datos, y si sales a WhatsApp y vuelves, se reconecta solo.
+const BROKER = "wss://broker.emqx.io:8084/mqtt";
+const miId = Math.random().toString(36).slice(2, 10); // mi nombre secreto en la sala
+let cliente = null;    // la conexión con el cartero
+let buzon = null;      // el tema/buzón de la sala
+let rival = null;      // el nombre secreto de mi rival
+let codigoActual = null;
 
-// Si el teléfono se va a otra app (por ejemplo WhatsApp para mandar el código),
-// la sala se "duerme". Esto la despierta sola.
-function mantenerViva(p) {
-  p.on("disconnected", () => { if (!p.destroyed) setTimeout(() => p.reconnect(), 500); });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && p.disconnected && !p.destroyed) p.reconnect();
+function conectarBuzon(codigo, alConectar) {
+  if (cliente) cliente.end(true);
+  codigoActual = codigo;
+  buzon = "ajedrez-maximo/" + codigo;
+  cliente = mqtt.connect(BROKER, { clientId: "ajz_" + miId, reconnectPeriod: 2000, connectTimeout: 10000, clean: true });
+  let primera = true;
+  cliente.on("connect", () => {
+    cliente.subscribe(buzon, { qos: 1 }, () => {
+      if (primera) { primera = false; alConectar(); }
+      else if (rival) enviar({ tipo: "sync?" }); // volví: pido cómo va la partida
+    });
   });
+  cliente.on("message", (tema, datos) => {
+    let m; try { m = JSON.parse(datos.toString()); } catch { return; }
+    if (m.de === miId) return;               // mi propio mensaje
+    if (m.para && m.para !== miId) return;   // era para otra persona
+    recibirMensaje(m);
+  });
+  cliente.on("error", () => {});
 }
+
+function enviar(mensaje) {
+  if (cliente && buzon) cliente.publish(buzon, JSON.stringify({ ...mensaje, de: miId }), { qos: 1 });
+}
+
+// al volver a la app, pedimos la partida por si nos perdimos una jugada
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && rival && cliente && cliente.connected) enviar({ tipo: "sync?" });
+});
 
 function crearSala() {
   const codigo = codigoAleatorio();
   $("estadoMenu").textContent = "Creando sala...";
-  peer = new Peer(PREFIJO + codigo, OPCIONES_PEER);
-  mantenerViva(peer);
-  peer.on("open", () => {
-    miColor = "w"; // quien crea la sala juega con blancas
+  miColor = "w"; // quien crea la sala juega con blancas
+  rival = null;
+  conectarBuzon(codigo, () => {
     mostrarPartida(codigo);
     ponerEstado("Comparte el código " + codigo + " y espera a tu rival...");
-  });
-  peer.on("connection", (c) => {
-    if (conexion) { c.close(); return; } // la sala ya está llena
-    prepararConexion(c);
-  });
-  peer.on("error", (e) => {
-    if (e.type === "unavailable-id") { peer.destroy(); crearSala(); return; } // código repetido: hace otro
-    if (e.type === "network" || e.type === "server-error" || e.type === "socket-error") return; // se reconecta solo
-    $("estadoMenu").textContent = "Error: " + e.type + ". Intenta otra vez.";
   });
 }
 
@@ -104,49 +111,54 @@ function unirseSala() {
   const codigo = $("codigoInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-6);
   if (codigo.length !== 6) { $("estadoMenu").textContent = "El código tiene 6 letras."; return; }
   $("estadoMenu").textContent = "Conectando...";
-  if (peer) peer.destroy();
-  conexion = null;
-  peer = new Peer(OPCIONES_PEER);
-  // si en 20 segundos no conecta, avisamos en vez de quedarnos esperando para siempre
-  const espera = setTimeout(() => {
-    if (!conexion || !conexion.open) {
-      $("estadoMenu").textContent = "No se pudo conectar. Pide a tu amigo que deje abierta la página con la sala y toca Unirse otra vez.";
-      peer.destroy();
-    }
-  }, 20000);
-  peer.on("open", () => {
-    const c = peer.connect(PREFIJO + codigo, { reliable: true });
-    c.on("open", () => clearTimeout(espera));
-    miColor = "b"; // quien se une juega con negras
-    prepararConexion(c, codigo);
+  rival = null;
+  miColor = null;
+  conectarBuzon(codigo, () => {
+    enviar({ tipo: "hola" });
+    // si en 10 segundos nadie contesta, la sala no está abierta
+    setTimeout(() => {
+      if (!rival) $("estadoMenu").textContent = "No encuentro esa sala. Revisa el código y que tu amigo tenga la sala abierta.";
+    }, 10000);
   });
-  peer.on("error", (e) => {
-    clearTimeout(espera);
-    $("estadoMenu").textContent = e.type === "peer-unavailable"
-      ? "No encuentro esa sala. Revisa el código y que tu amigo tenga la página abierta."
-      : "Error: " + e.type + ". Toca Unirse otra vez.";
-  });
-}
-
-function prepararConexion(c, codigo) {
-  conexion = c;
-  conexion.on("open", () => {
-    if (codigo) mostrarPartida(codigo);
-    ponerEstado("¡Rival conectado! " + textoTurno());
-    dibujarTablero();
-  });
-  conexion.on("data", recibirMensaje);
-  conexion.on("close", () => ponerEstado("Tu rival se desconectó."));
-}
-
-// ---------- 3. Mensajes entre los dos jugadores ----------
-function enviar(mensaje) {
-  if (conexion && conexion.open) conexion.send(mensaje);
 }
 
 function recibirMensaje(m) {
-  if (m.tipo === "jugada") {
-    juego.move(m.jugada);
+  // --- mensajes para entrar a la sala ---
+  if (m.tipo === "hola") {
+    if (miColor !== "w" && !rival) return;           // solo contesta quien creó la sala
+    if (rival && rival !== m.de) { enviar({ tipo: "llena", para: m.de }); return; }
+    rival = m.de;
+    enviar({ tipo: "bienvenido", para: m.de, pgn: juego.pgn(), colorRival: miColor === "w" ? "b" : "w" });
+    ponerEstado("¡Rival conectado! " + textoTurno());
+    dibujarTablero();
+    return;
+  }
+  if (m.tipo === "bienvenido") {
+    if (rival) return;
+    rival = m.de;
+    miColor = m.colorRival;
+    if (m.pgn) { try { juego.loadPgn(m.pgn); } catch {} }
+    mostrarPartida(codigoActual);
+    ponerEstado("¡Conectado! " + textoTurno());
+    actualizarHistorial();
+    return;
+  }
+  if (m.tipo === "llena") { $("estadoMenu").textContent = "Esa sala ya tiene dos jugadores."; return; }
+
+  // --- de aquí en adelante, solo escuchamos a nuestro rival ---
+  if (m.de !== rival) return;
+  if (m.tipo === "sync?") {
+    enviar({ tipo: "sync", pgn: juego.pgn() });
+  } else if (m.tipo === "sync") {
+    const otro = new Chess();
+    try { otro.loadPgn(m.pgn || ""); } catch { return; }
+    if (otro.history().length > juego.history().length) {
+      juego.loadPgn(m.pgn);
+      seleccion = null;
+      despuesDeJugar();
+    }
+  } else if (m.tipo === "jugada") {
+    try { juego.move(m.jugada); } catch { return; } // si llega repetida, la ignoramos
     seleccion = null;
     despuesDeJugar();
   } else if (m.tipo === "rendicion") {
@@ -191,7 +203,7 @@ function dibujarTablero() {
 
 // ---------- 5. Cuando el jugador toca una casilla ----------
 function tocarCasilla(nombre) {
-  if (terminada || !conexion || !conexion.open) return;
+  if (terminada || !rival) return;
   if (juego.turn() !== miColor) return; // no es tu turno
 
   const pieza = juego.get(nombre);
@@ -291,7 +303,7 @@ $("btnUnirse").onclick = unirseSala;
 $("codigoInput").addEventListener("keydown", (e) => { if (e.key === "Enter") unirseSala(); });
 $("btnCopiar").onclick = () => navigator.clipboard?.writeText($("codigoSala").textContent);
 $("btnRendirse").onclick = () => {
-  if (terminada || !conexion) return;
+  if (terminada || !rival) return;
   enviar({ tipo: "rendicion" });
   terminar("Te rendiste. ¡La próxima será!");
 };
