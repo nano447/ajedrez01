@@ -204,3 +204,18 @@ input {
 #final.perdi #finalTitulo { margin: 0 0 12px; padding: 14px; background: #3a3f4b; color: #ffffff; font-size: 1.4rem; font-weight: 800; }
 #final.perdi #finalMotivo { font-size: .95rem; }
 #final.perdi .cerrar { top: 12px; }
+
+/* Arrastrar piezas */
+#tablero { touch-action: none; user-select: none; -webkit-user-select: none; }
+.fantasma { position: fixed; z-index: 100; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+
+/* Final limpio para todos los resultados (estilo chess.com) */
+#final.visible { background: rgba(0,0,0,.35); }
+#final .tarjeta-final { border-top: 0; padding: 0 0 18px; overflow: hidden; }
+#finalEmoji { display: none; }
+#finalTitulo { margin: 0 0 12px; padding: 14px; color: #ffffff !important; font-size: 1.4rem; font-weight: 800; }
+#final.gane #finalTitulo { background: #81b64c; }
+#final.perdi #finalTitulo { background: #3a3f4b; }
+#final.tablas #finalTitulo { background: #5d6270; }
+#finalMotivo { font-size: .95rem; }
+#final .cerrar { top: 12px; color: #ffffff; }
