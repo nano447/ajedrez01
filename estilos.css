@@ -219,3 +219,17 @@ input {
 #final.tablas #finalTitulo { background: #5d6270; }
 #finalMotivo { font-size: .95rem; }
 #final .cerrar { top: 12px; color: #ffffff; }
+
+/* Reyes al final de la partida (estilo chess.com) */
+.rey-gana { background: #81b64c !important; }
+.rey-pierde { background: #e0554b !important; }
+.rey-tablas { background: #9a9ea8 !important; }
+.medalla { position: absolute; top: 3%; right: 3%; width: 38%; height: 38%; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; z-index: 6;
+  font: 900 min(3.4vw, 18px)/1 system-ui, sans-serif; color: #fff;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); animation: aparecer .35s ease-out; }
+.medalla svg { width: 72%; height: 72%; }
+.rey-gana .medalla { background: #5d9a2c; }
+.rey-pierde .medalla { background: #c9372c; }
+.rey-tablas .medalla { background: #6b7080; }
+@keyframes aparecer { from { transform: scale(0); } to { transform: scale(1); } }

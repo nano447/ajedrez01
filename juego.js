@@ -362,6 +362,17 @@ function terminarArrastre(e) {
 document.addEventListener("pointerup", terminarArrastre);
 document.addEventListener("pointercancel", terminarArrastre);
 
+// Al terminar, como en chess.com: casilla y medallita en cada rey
+const CORONA = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M3 18h18l-1.6-9.5-4.9 3.7L12 5l-2.5 7.2-4.9-3.7z"/></svg>';
+function marcarRey(div, color) {
+  const medalla = document.createElement("span");
+  medalla.className = "medalla";
+  if (!fin.ganador) { div.classList.add("rey-tablas"); medalla.textContent = "½"; }
+  else if (color === fin.ganador) { div.classList.add("rey-gana"); medalla.innerHTML = CORONA; }
+  else { div.classList.add("rey-pierde"); medalla.textContent = fin.motivo === "porMate" ? "#" : "⚑"; }
+  div.appendChild(medalla);
+}
+
 // posición de una casilla en la pantalla (columna y fila de 0 a 7)
 function posPantalla(casilla) {
   const c = "abcdefgh".indexOf(casilla[0]), f = Number(casilla[1]);
@@ -403,6 +414,7 @@ function dibujarTablero(animar = false) {
         div.appendChild(imagenPieza(pieza.color, pieza.type));
         div.classList.add(pieza.color === "w" ? "pieza-blanca" : "pieza-negra");
         if (pieza.type === "k" && pieza.color === juego.turn() && juego.inCheck()) div.classList.add("jaque");
+        if (pieza.type === "k" && terminada && fin) marcarRey(div, pieza.color);
       }
       if (nombre === seleccion) div.classList.add("seleccionada");
       if (posibles.includes(nombre)) div.classList.add("posible");
@@ -485,8 +497,12 @@ function despuesDeJugar() {
 }
 
 // Pantalla grande de final: GANASTE / PERDISTE / TABLAS
+let fin = null; // { ganador: "w" | "b" | null, motivo }
 function terminar(resultado, motivo) {
   terminada = true;
+  const otro = miColor === "w" ? "b" : "w";
+  fin = { ganador: resultado === "gane" ? miColor : resultado === "perdi" ? otro : null, motivo };
+  dibujarTablero(); // pinta los reyes: verde el ganador, rojo el perdedor
   const titulo = resultado === "gane" ? t("ganaste") : resultado === "perdi" ? t("perdiste") : t("tablas");
   const emoji = resultado === "gane" ? "🏆" : resultado === "perdi" ? "😔" : "🤝";
   ponerEstado(titulo + " · " + t(motivo));
@@ -516,6 +532,7 @@ function confeti() {
 
 function nuevaPartida(avisar) {
   $("final").className = "oculto";
+  fin = null;
   juego.reset();
   terminada = false;
   seleccion = null;
