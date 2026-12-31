@@ -430,7 +430,7 @@ function terminar(resultado, motivo) {
   terminada = true;
   const titulo = resultado === "gane" ? t("ganaste") : resultado === "perdi" ? t("perdiste") : t("tablas");
   const emoji = resultado === "gane" ? "🏆" : resultado === "perdi" ? "😔" : "🤝";
-  ponerEstado(emoji + " " + titulo + " · " + t(motivo));
+  ponerEstado((resultado === "perdi" ? "" : emoji + " ") + titulo + " · " + t(motivo));
   $("finalEmoji").textContent = emoji;
   $("finalTitulo").textContent = titulo;
   $("finalMotivo").textContent = t(motivo);
