@@ -34,9 +34,12 @@
         <span class="textos"><b data-t="robotTitulo"></b><small data-t="robotSub"></small></span>
         <span class="flecha">›</span>
       </button>
-      <label class="idioma">🌐
-        <select id="selIdioma" aria-label="Idioma"></select>
-      </label>
+      <div class="ajustes">
+        <label class="idioma">🌐
+          <select id="selIdioma" aria-label="Idioma"></select>
+        </label>
+        <button id="btnLetra" class="letra" aria-pressed="false" aria-label="Letra grande">A<span>A</span></button>
+      </div>
     </div>
 
     <!-- vista amigo: invitar o entrar con código -->
@@ -49,7 +52,7 @@
         <input id="codigoInput" type="text" placeholder="ABC123" maxlength="6" autocomplete="off" inputmode="text" aria-label="Código">
         <button id="btnUnirse" class="boton" data-t="unirse"></button>
       </div>
-      <p id="estadoMenu" class="estado"></p>
+      <p id="estadoMenu" class="estado" role="status" aria-live="polite"></p>
     </div>
 
     <!-- vista robot: elegir nivel -->
@@ -85,8 +88,8 @@
       <button id="btnCopiar" class="boton chico" data-t="copiar"></button>
       <span><span data-t="eres"></span>: <strong id="miColor"></strong></span>
     </div>
-    <p id="estado" class="estado"></p>
-    <div id="tablero"></div>
+    <p id="estado" class="estado" role="status" aria-live="polite"></p>
+    <div id="tablero" role="grid" aria-label="Tablero"></div>
     <div class="acciones">
       <button id="btnMenu" class="boton chico" data-t="menu"></button>
       <button id="btnGirar" class="boton chico" data-t="girar"></button>

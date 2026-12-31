@@ -51,6 +51,7 @@ function sonidoDeJugada() {
   else sonar("Move");
 }
 
+const SIMBOLOS = { wk: "♔", wq: "♕", wr: "♖", wb: "♗", wn: "♘", wp: "♙", bk: "♚", bq: "♛", br: "♜", bb: "♝", bn: "♞", bp: "♟" };
 function imagenPieza(color, tipo) {
   const img = document.createElement("img");
   img.src = RUTA_PIEZAS + color + tipo.toUpperCase() + ".svg"; // ej: wK.svg = rey blanco
@@ -434,6 +435,9 @@ function dibujarTablero(animar = false) {
       const esClara = ("abcdefgh".indexOf(col) + fila) % 2 === 1;
       div.className = "casilla " + (esClara ? "clara" : "oscura");
       div.dataset.casilla = nombre;
+      // para lectores de pantalla y teclado: cada casilla dice su nombre y su pieza
+      div.setAttribute("role", "button");
+      div.tabIndex = 0;
 
       const pieza = juego.get(nombre);
       if (pieza) {
@@ -446,6 +450,9 @@ function dibujarTablero(animar = false) {
       if (posibles.includes(nombre)) div.classList.add("posible");
       if (ultima && (ultima.from === nombre || ultima.to === nombre)) div.classList.add("ultima");
 
+      const p2 = juego.get(nombre);
+      div.setAttribute("aria-label", nombre + (p2 ? " " + SIMBOLOS[p2.color + p2.type] : ""));
+      div.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tocarCasilla(nombre); } });
       div.addEventListener("pointerdown", (e) => empezarArrastre(e, nombre));
       tablero.appendChild(div);
     }
@@ -602,10 +609,20 @@ function mostrarPartida(codigo) {
 }
 
 // ---------- 8. Conectar los botones ----------
+// Letra grande: se guarda en el teléfono
+function ponerLetra(grande) {
+  document.documentElement.classList.toggle("letra-grande", grande);
+  $("btnLetra").setAttribute("aria-pressed", grande);
+  try { localStorage.setItem("letraGrande", grande ? "1" : "0"); } catch {}
+}
+try { ponerLetra(localStorage.getItem("letraGrande") === "1"); } catch {}
+$("btnLetra").onclick = () => ponerLetra(!document.documentElement.classList.contains("letra-grande"));
+
 // navegar entre las vistas del menú
 function verVista(id) {
   for (const v of ["vistaPrincipal", "vistaAmigo", "vistaRobot"]) $(v).classList.toggle("oculto", v !== id);
   $("estadoMenu").textContent = "";
+  $(id).querySelector("button")?.focus({ preventScroll: true });
 }
 $("irAmigo").onclick = () => verVista("vistaAmigo");
 $("irRobot").onclick = () => verVista("vistaRobot");
