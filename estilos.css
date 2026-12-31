@@ -156,16 +156,8 @@ input {
 #opcionesPromocion button .pieza { width: 48px; height: 48px; }
 
 /* Menú del robot e idioma */
-#menuRobot { margin-top: 14px; }
-.partida-activa #menuRobot { display: none; }
 .titulo-robot { margin: 0 0 12px; font-weight: 700; font-size: 1.1rem; }
 .niveles { display: flex; gap: 8px; }
-.nivel { flex: 1; padding: 12px 6px; font-size: .95rem; }
-.nivel.n1 { background: #5b9bd5; }
-.nivel.n2 { background: #e0a030; }
-.nivel.n3 { background: #d0504a; }
-.idioma { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: -6px 0 14px; color: #b8bfd0; font-size: .9rem; }
-.idioma select { background: #1f2430; color: #f2f2f2; border: 1px solid #4a5268; border-radius: 8px; padding: 6px 8px; font-size: .9rem; }
 
 /* Animación de piezas */
 .casilla .pieza { position: relative; will-change: transform; }
@@ -233,3 +225,43 @@ input {
 .rey-pierde .medalla { background: #c9372c; }
 .rey-tablas .medalla { background: #6b7080; }
 @keyframes aparecer { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* ---------- Menú limpio ---------- */
+#menu { padding: 14px; }
+.vista { display: flex; flex-direction: column; gap: 10px; }
+.opcion { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border: 0; border-radius: 14px;
+  background: #343b4d; color: #f2f2f2; text-align: start; cursor: pointer; font: inherit;
+  box-shadow: 0 4px 0 #262b38; transition: background .15s; }
+.opcion:hover { background: #3c4458; }
+.opcion:active { transform: translateY(2px); box-shadow: 0 2px 0 #262b38; }
+.opcion .icono { font-size: 1.9rem; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #7fa650; }
+#irRobot .icono { background: #5b6b8c; }
+.opcion .textos { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.opcion b { font-size: 1.1rem; }
+.opcion small { color: #aab2c5; font-size: .85rem; }
+.opcion .flecha { font-size: 1.8rem; color: #8890a4; }
+.idioma { align-self: center; margin-top: 6px; color: #8890a4; display: flex; gap: 6px; align-items: center; }
+.idioma select { background: transparent; color: #b8bfd0; border: 1px solid #3f4659; border-radius: 20px; padding: 6px 10px; font-size: .9rem; }
+.atras { align-self: flex-start; background: none; border: 0; color: #aab2c5; font: inherit; font-size: .95rem; padding: 4px 2px; cursor: pointer; }
+.atras.centro { align-self: center; margin-top: 4px; }
+.titulo-robot { margin: 0 0 4px; font-weight: 700; font-size: 1.15rem; }
+.niveles { display: flex; gap: 8px; }
+.nivel { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 6px; border: 0; border-radius: 14px;
+  color: #fff; font: inherit; cursor: pointer; }
+.nivel span { font-size: 1.8rem; }
+.nivel b { font-size: .95rem; }
+.nivel.n1 { background: #4d8fcc; box-shadow: 0 4px 0 #36709f; }
+.nivel.n2 { background: #d9962a; box-shadow: 0 4px 0 #a8721c; }
+.nivel.n3 { background: #cf4a44; box-shadow: 0 4px 0 #9e3430; }
+.nivel:active { transform: translateY(2px); }
+#codigoInput { font-size: 1.3rem; letter-spacing: 5px; padding: 12px; }
+
+/* ---------- Ventana de espera ---------- */
+#espera { position: fixed; inset: 0; background: rgba(10,12,18,.75); display: grid; place-items: center; z-index: 50; padding: 16px; }
+#espera .tarjeta { display: flex; flex-direction: column; gap: 10px; }
+.codigo-grande { font: 800 2.4rem/1 ui-monospace, monospace; letter-spacing: 8px; color: #8fc15a; padding: 14px; background: #1f2430; border-radius: 12px; }
+.boton.ancho { width: 100%; padding: 12px; }
+.cargando { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+.cargando i { width: 8px; height: 8px; border-radius: 50%; background: #8fc15a; animation: brinco 1s infinite ease-in-out; }
+.cargando i:nth-child(2) { animation-delay: .15s; } .cargando i:nth-child(3) { animation-delay: .3s; }
+@keyframes brinco { 0%, 80%, 100% { opacity: .3; transform: scale(.7); } 40% { opacity: 1; transform: scale(1); } }

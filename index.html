@@ -20,36 +20,62 @@
     <p class="sub" data-t="sub"></p>
   </header>
 
-  <!-- Pantalla 1: el menú para crear o unirse a una sala -->
+  <!-- Pantalla 1: el menú. Tiene 3 "vistas": principal, amigo y robot -->
   <section id="menu" class="tarjeta">
-    <label class="idioma">🌐 <span data-t="idioma"></span>
-      <select id="selIdioma"></select>
-    </label>
-    <button id="btnCrear" class="boton grande" data-t="crear"></button>
-    <p class="nota" data-t="notaCrear"></p>
-    <div class="separador"><span data-t="oUnete"></span></div>
-    <div class="fila">
-      <input id="codigoInput" type="text" placeholder="ABC123" maxlength="6" autocomplete="off">
-      <button id="btnUnirse" class="boton" data-t="unirse"></button>
+    <!-- vista principal: solo dos botones grandes -->
+    <div id="vistaPrincipal" class="vista">
+      <button id="irAmigo" class="opcion">
+        <span class="icono">👥</span>
+        <span class="textos"><b data-t="amigo"></b><small data-t="amigoSub"></small></span>
+        <span class="flecha">›</span>
+      </button>
+      <button id="irRobot" class="opcion">
+        <span class="icono">🤖</span>
+        <span class="textos"><b data-t="robotTitulo"></b><small data-t="robotSub"></small></span>
+        <span class="flecha">›</span>
+      </button>
+      <label class="idioma">🌐
+        <select id="selIdioma" aria-label="Idioma"></select>
+      </label>
     </div>
-    <p id="estadoMenu" class="estado"></p>
 
-    <div class="pasos">
-      <div class="paso"><b>1</b><span data-t="paso1"></span></div>
-      <div class="paso"><b>2</b><span data-t="paso2"></span></div>
-      <div class="paso"><b>3</b><span data-t="paso3"></span></div>
+    <!-- vista amigo: invitar o entrar con código -->
+    <div id="vistaAmigo" class="vista oculto">
+      <button class="atras" data-t="atras"></button>
+      <button id="btnCrear" class="boton grande" data-t="invitar"></button>
+      <p class="nota" data-t="notaCrear"></p>
+      <div class="separador"><span data-t="oUnete"></span></div>
+      <div class="fila">
+        <input id="codigoInput" type="text" placeholder="ABC123" maxlength="6" autocomplete="off" inputmode="text" aria-label="Código">
+        <button id="btnUnirse" class="boton" data-t="unirse"></button>
+      </div>
+      <p id="estadoMenu" class="estado"></p>
+    </div>
+
+    <!-- vista robot: elegir nivel -->
+    <div id="vistaRobot" class="vista oculto">
+      <button class="atras" data-t="atras"></button>
+      <p class="titulo-robot" data-t="eligeNivel"></p>
+      <div class="niveles">
+        <button id="robot-novato" class="nivel n1"><span>🙂</span><b data-t="novato"></b></button>
+        <button id="robot-intermedio" class="nivel n2"><span>😎</span><b data-t="intermedio"></b></button>
+        <button id="robot-dificil" class="nivel n3"><span>🔥</span><b data-t="dificil"></b></button>
+      </div>
     </div>
   </section>
 
-  <!-- Jugar contra el robot -->
-  <section id="menuRobot" class="tarjeta">
-    <p class="titulo-robot" data-t="robotTitulo"></p>
-    <div class="niveles">
-      <button id="robot-novato" class="boton nivel n1" data-t="novato"></button>
-      <button id="robot-intermedio" class="boton nivel n2" data-t="intermedio"></button>
-      <button id="robot-dificil" class="boton nivel n3" data-t="dificil"></button>
+  <!-- Ventana de espera: mientras tu amigo entra -->
+  <div id="espera" class="oculto">
+    <div class="tarjeta">
+      <p class="titulo-robot" data-t="esperando"></p>
+      <div id="esperaCodigo" class="codigo-grande">------</div>
+      <p class="nota" data-t="esperaNota"></p>
+      <button id="btnCompartir" class="boton grande" data-t="compartir"></button>
+      <button id="btnCopiarEnlace" class="boton chico ancho" data-t="copiarEnlace"></button>
+      <div class="cargando"><i></i><i></i><i></i></div>
+      <button id="btnCancelarEspera" class="atras centro" data-t="cancelar"></button>
     </div>
-  </section>
+  </div>
 
   <!-- Pantalla 2: la partida -->
   <section id="partida" class="oculto">
