@@ -78,6 +78,21 @@
     </div>
   </div>
 
+  <!-- Pantalla del final de la partida -->
+  <div id="final" class="oculto">
+    <div class="tarjeta-final">
+      <button id="finalCerrar" class="cerrar">✕</button>
+      <div id="finalEmoji"></div>
+      <h2 id="finalTitulo"></h2>
+      <p id="finalMotivo"></p>
+      <div class="botones-final">
+        <button id="finalRevancha" class="boton" data-t="revancha"></button>
+        <button id="finalMenu" class="boton chico" data-t="menu"></button>
+      </div>
+    </div>
+  </div>
+  <div id="confeti"></div>
+
   <!-- Nuestro programa: las reglas, el tablero y las salas -->
   <script type="module" src="juego.js"></script>
 </body>

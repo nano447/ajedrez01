@@ -65,16 +65,16 @@ const $ = (id) => document.getElementById(id);
 
 // ---------- Idiomas: cada texto de la app en 10 idiomas ----------
 const TEXTOS = {
-  es: { nombre: "Español", sub: "Juega en línea con un amigo o contra el robot.", crear: "♟️ Crear sala", notaCrear: "Juegas con blancas y recibes un código para tu amigo.", oUnete: "o únete con un código", unirse: "Unirse", paso1: "Crea la sala", paso2: "Manda el código", paso3: "¡A jugar!", robotTitulo: "🤖 Jugar contra el robot", novato: "Novato", intermedio: "Intermedio", dificil: "Difícil", idioma: "Idioma", sala: "Sala", copiar: "Copiar", eres: "Eres", rendirse: "Rendirse", revancha: "Revancha", jugadas: "Jugadas", menu: "Menú", promocion: "¿En qué se convierte tu peón?", blancas: "Blancas", negras: "Negras", creando: "Creando sala...", comparte: "Comparte el código {c} y espera a tu rival...", codigo6: "El código tiene 6 letras.", conectando: "Conectando...", noSala: "No encuentro esa sala. Revisa el código y que tu amigo tenga la sala abierta.", rivalConectado: "¡Rival conectado!", conectado: "¡Conectado!", llena: "Esa sala ya tiene dos jugadores.", rivalRindio: "Tu rival se rindió. ¡Ganaste! 🏆", mateGano: "¡Jaque mate! Ganaste 🏆", matePerdio: "Jaque mate. Perdiste esta vez.", empate: "Empate 🤝", jaque: "¡Jaque!", teToca: "Te toca mover.", turnoRival: "Turno de tu rival...", teRendiste: "Te rendiste. ¡La próxima será!", rival: "Rival", robot: "Robot", pensando: "El robot está pensando...", cargandoRobot: "Despertando al robot..." },
-  en: { nombre: "English", sub: "Play online with a friend or against the bot.", crear: "♟️ Create room", notaCrear: "You play white and get a code for your friend.", oUnete: "or join with a code", unirse: "Join", paso1: "Create the room", paso2: "Send the code", paso3: "Play!", robotTitulo: "🤖 Play against the bot", novato: "Beginner", intermedio: "Intermediate", dificil: "Hard", idioma: "Language", sala: "Room", copiar: "Copy", eres: "You are", rendirse: "Resign", revancha: "Rematch", jugadas: "Moves", menu: "Menu", promocion: "What should your pawn become?", blancas: "White", negras: "Black", creando: "Creating room...", comparte: "Share the code {c} and wait for your opponent...", codigo6: "The code has 6 characters.", conectando: "Connecting...", noSala: "Can't find that room. Check the code and that your friend has the room open.", rivalConectado: "Opponent connected!", conectado: "Connected!", llena: "That room already has two players.", rivalRindio: "Your opponent resigned. You win! 🏆", mateGano: "Checkmate! You win 🏆", matePerdio: "Checkmate. You lost this time.", empate: "Draw 🤝", jaque: "Check!", teToca: "Your move.", turnoRival: "Opponent's turn...", teRendiste: "You resigned. Next time!", rival: "Opponent", robot: "Bot", pensando: "The bot is thinking...", cargandoRobot: "Waking up the bot..." },
-  pt: { nombre: "Português", sub: "Jogue online com um amigo ou contra o robô.", crear: "♟️ Criar sala", notaCrear: "Você joga de brancas e recebe um código para seu amigo.", oUnete: "ou entre com um código", unirse: "Entrar", paso1: "Crie a sala", paso2: "Envie o código", paso3: "Jogue!", robotTitulo: "🤖 Jogar contra o robô", novato: "Iniciante", intermedio: "Intermediário", dificil: "Difícil", idioma: "Idioma", sala: "Sala", copiar: "Copiar", eres: "Você é", rendirse: "Desistir", revancha: "Revanche", jugadas: "Lances", menu: "Menu", promocion: "Em que seu peão se transforma?", blancas: "Brancas", negras: "Pretas", creando: "Criando sala...", comparte: "Compartilhe o código {c} e espere seu adversário...", codigo6: "O código tem 6 caracteres.", conectando: "Conectando...", noSala: "Não encontrei essa sala. Confira o código e se seu amigo está com a sala aberta.", rivalConectado: "Adversário conectado!", conectado: "Conectado!", llena: "Essa sala já tem dois jogadores.", rivalRindio: "Seu adversário desistiu. Você venceu! 🏆", mateGano: "Xeque-mate! Você venceu 🏆", matePerdio: "Xeque-mate. Você perdeu desta vez.", empate: "Empate 🤝", jaque: "Xeque!", teToca: "Sua vez.", turnoRival: "Vez do adversário...", teRendiste: "Você desistiu. Na próxima!", rival: "Adversário", robot: "Robô", pensando: "O robô está pensando...", cargandoRobot: "Acordando o robô..." },
-  fr: { nombre: "Français", sub: "Joue en ligne avec un ami ou contre le robot.", crear: "♟️ Créer une salle", notaCrear: "Tu joues les blancs et tu reçois un code pour ton ami.", oUnete: "ou rejoins avec un code", unirse: "Rejoindre", paso1: "Crée la salle", paso2: "Envoie le code", paso3: "Joue !", robotTitulo: "🤖 Jouer contre le robot", novato: "Débutant", intermedio: "Intermédiaire", dificil: "Difficile", idioma: "Langue", sala: "Salle", copiar: "Copier", eres: "Tu es", rendirse: "Abandonner", revancha: "Revanche", jugadas: "Coups", menu: "Menu", promocion: "En quoi se transforme ton pion ?", blancas: "Blancs", negras: "Noirs", creando: "Création de la salle...", comparte: "Partage le code {c} et attends ton adversaire...", codigo6: "Le code a 6 caractères.", conectando: "Connexion...", noSala: "Salle introuvable. Vérifie le code et que ton ami a la salle ouverte.", rivalConectado: "Adversaire connecté !", conectado: "Connecté !", llena: "Cette salle a déjà deux joueurs.", rivalRindio: "Ton adversaire a abandonné. Tu as gagné ! 🏆", mateGano: "Échec et mat ! Tu as gagné 🏆", matePerdio: "Échec et mat. Tu as perdu cette fois.", empate: "Nulle 🤝", jaque: "Échec !", teToca: "À toi de jouer.", turnoRival: "Au tour de l'adversaire...", teRendiste: "Tu as abandonné. La prochaine fois !", rival: "Adversaire", robot: "Robot", pensando: "Le robot réfléchit...", cargandoRobot: "Le robot se réveille..." },
-  de: { nombre: "Deutsch", sub: "Spiele online mit einem Freund oder gegen den Bot.", crear: "♟️ Raum erstellen", notaCrear: "Du spielst Weiß und bekommst einen Code für deinen Freund.", oUnete: "oder mit Code beitreten", unirse: "Beitreten", paso1: "Raum erstellen", paso2: "Code senden", paso3: "Spielen!", robotTitulo: "🤖 Gegen den Bot spielen", novato: "Anfänger", intermedio: "Mittel", dificil: "Schwer", idioma: "Sprache", sala: "Raum", copiar: "Kopieren", eres: "Du bist", rendirse: "Aufgeben", revancha: "Revanche", jugadas: "Züge", menu: "Menü", promocion: "Wozu wird dein Bauer?", blancas: "Weiß", negras: "Schwarz", creando: "Raum wird erstellt...", comparte: "Teile den Code {c} und warte auf deinen Gegner...", codigo6: "Der Code hat 6 Zeichen.", conectando: "Verbinde...", noSala: "Raum nicht gefunden. Prüfe den Code und ob dein Freund den Raum offen hat.", rivalConectado: "Gegner verbunden!", conectado: "Verbunden!", llena: "Dieser Raum hat schon zwei Spieler.", rivalRindio: "Dein Gegner hat aufgegeben. Du gewinnst! 🏆", mateGano: "Schachmatt! Du gewinnst 🏆", matePerdio: "Schachmatt. Diesmal verloren.", empate: "Remis 🤝", jaque: "Schach!", teToca: "Du bist dran.", turnoRival: "Gegner ist dran...", teRendiste: "Du hast aufgegeben. Nächstes Mal!", rival: "Gegner", robot: "Bot", pensando: "Der Bot denkt nach...", cargandoRobot: "Bot wird geweckt..." },
-  it: { nombre: "Italiano", sub: "Gioca online con un amico o contro il robot.", crear: "♟️ Crea stanza", notaCrear: "Giochi con il bianco e ricevi un codice per il tuo amico.", oUnete: "o entra con un codice", unirse: "Entra", paso1: "Crea la stanza", paso2: "Invia il codice", paso3: "Gioca!", robotTitulo: "🤖 Gioca contro il robot", novato: "Principiante", intermedio: "Intermedio", dificil: "Difficile", idioma: "Lingua", sala: "Stanza", copiar: "Copia", eres: "Sei", rendirse: "Abbandona", revancha: "Rivincita", jugadas: "Mosse", menu: "Menu", promocion: "In cosa si trasforma il tuo pedone?", blancas: "Bianco", negras: "Nero", creando: "Creazione stanza...", comparte: "Condividi il codice {c} e aspetta il tuo avversario...", codigo6: "Il codice ha 6 caratteri.", conectando: "Connessione...", noSala: "Stanza non trovata. Controlla il codice e che il tuo amico abbia la stanza aperta.", rivalConectado: "Avversario connesso!", conectado: "Connesso!", llena: "Questa stanza ha già due giocatori.", rivalRindio: "Il tuo avversario ha abbandonato. Hai vinto! 🏆", mateGano: "Scacco matto! Hai vinto 🏆", matePerdio: "Scacco matto. Hai perso questa volta.", empate: "Patta 🤝", jaque: "Scacco!", teToca: "Tocca a te.", turnoRival: "Turno dell'avversario...", teRendiste: "Hai abbandonato. Alla prossima!", rival: "Avversario", robot: "Robot", pensando: "Il robot sta pensando...", cargandoRobot: "Sveglio il robot..." },
-  ru: { nombre: "Русский", sub: "Играй онлайн с другом или против робота.", crear: "♟️ Создать комнату", notaCrear: "Ты играешь белыми и получаешь код для друга.", oUnete: "или войди по коду", unirse: "Войти", paso1: "Создай комнату", paso2: "Отправь код", paso3: "Играй!", robotTitulo: "🤖 Играть против робота", novato: "Новичок", intermedio: "Средний", dificil: "Сложный", idioma: "Язык", sala: "Комната", copiar: "Копировать", eres: "Ты", rendirse: "Сдаться", revancha: "Реванш", jugadas: "Ходы", menu: "Меню", promocion: "В кого превратится пешка?", blancas: "Белые", negras: "Чёрные", creando: "Создаём комнату...", comparte: "Отправь код {c} и жди соперника...", codigo6: "В коде 6 символов.", conectando: "Подключение...", noSala: "Комната не найдена. Проверь код и что у друга открыта комната.", rivalConectado: "Соперник подключился!", conectado: "Подключено!", llena: "В этой комнате уже два игрока.", rivalRindio: "Соперник сдался. Ты победил! 🏆", mateGano: "Мат! Ты победил 🏆", matePerdio: "Мат. В этот раз ты проиграл.", empate: "Ничья 🤝", jaque: "Шах!", teToca: "Твой ход.", turnoRival: "Ход соперника...", teRendiste: "Ты сдался. В следующий раз!", rival: "Соперник", robot: "Робот", pensando: "Робот думает...", cargandoRobot: "Будим робота..." },
-  zh: { nombre: "中文", sub: "和朋友在线对弈，或挑战机器人。", crear: "♟️ 创建房间", notaCrear: "你执白棋，并获得一个给朋友的代码。", oUnete: "或用代码加入", unirse: "加入", paso1: "创建房间", paso2: "发送代码", paso3: "开始下棋！", robotTitulo: "🤖 挑战机器人", novato: "新手", intermedio: "中级", dificil: "困难", idioma: "语言", sala: "房间", copiar: "复制", eres: "你是", rendirse: "认输", revancha: "再来一局", jugadas: "着法", menu: "菜单", promocion: "你的兵要升变成什么？", blancas: "白方", negras: "黑方", creando: "正在创建房间...", comparte: "分享代码 {c}，等待对手...", codigo6: "代码为 6 个字符。", conectando: "正在连接...", noSala: "找不到该房间。请检查代码，并确认朋友的房间已打开。", rivalConectado: "对手已连接！", conectado: "已连接！", llena: "该房间已有两名玩家。", rivalRindio: "对手认输了。你赢了！🏆", mateGano: "将死！你赢了 🏆", matePerdio: "被将死。这次输了。", empate: "和棋 🤝", jaque: "将军！", teToca: "轮到你走。", turnoRival: "对手回合...", teRendiste: "你认输了。下次加油！", rival: "对手", robot: "机器人", pensando: "机器人正在思考...", cargandoRobot: "正在唤醒机器人..." },
-  hi: { nombre: "हिन्दी", sub: "दोस्त के साथ ऑनलाइन खेलें या रोबोट के खिलाफ।", crear: "♟️ कमरा बनाएँ", notaCrear: "आप सफ़ेद से खेलेंगे और दोस्त के लिए कोड मिलेगा।", oUnete: "या कोड से जुड़ें", unirse: "जुड़ें", paso1: "कमरा बनाएँ", paso2: "कोड भेजें", paso3: "खेलें!", robotTitulo: "🤖 रोबोट के खिलाफ खेलें", novato: "नौसिखिया", intermedio: "मध्यम", dificil: "कठिन", idioma: "भाषा", sala: "कमरा", copiar: "कॉपी", eres: "आप हैं", rendirse: "हार मानें", revancha: "फिर से खेलें", jugadas: "चालें", menu: "मेन्यू", promocion: "आपका प्यादा क्या बनेगा?", blancas: "सफ़ेद", negras: "काला", creando: "कमरा बन रहा है...", comparte: "कोड {c} भेजें और विरोधी का इंतज़ार करें...", codigo6: "कोड में 6 अक्षर हैं।", conectando: "जुड़ रहा है...", noSala: "कमरा नहीं मिला। कोड जाँचें और देखें कि दोस्त का कमरा खुला है।", rivalConectado: "विरोधी जुड़ गया!", conectado: "जुड़ गए!", llena: "इस कमरे में पहले से दो खिलाड़ी हैं।", rivalRindio: "विरोधी ने हार मान ली। आप जीते! 🏆", mateGano: "शह और मात! आप जीते 🏆", matePerdio: "शह और मात। इस बार आप हारे।", empate: "ड्रॉ 🤝", jaque: "शह!", teToca: "आपकी चाल।", turnoRival: "विरोधी की बारी...", teRendiste: "आपने हार मानी। अगली बार!", rival: "विरोधी", robot: "रोबोट", pensando: "रोबोट सोच रहा है...", cargandoRobot: "रोबोट जाग रहा है..." },
-  ar: { nombre: "العربية", sub: "العب عبر الإنترنت مع صديق أو ضد الروبوت.", crear: "♟️ إنشاء غرفة", notaCrear: "تلعب بالأبيض وتحصل على رمز لصديقك.", oUnete: "أو انضم برمز", unirse: "انضمام", paso1: "أنشئ الغرفة", paso2: "أرسل الرمز", paso3: "العب!", robotTitulo: "🤖 العب ضد الروبوت", novato: "مبتدئ", intermedio: "متوسط", dificil: "صعب", idioma: "اللغة", sala: "الغرفة", copiar: "نسخ", eres: "أنت", rendirse: "استسلام", revancha: "مباراة ثأرية", jugadas: "النقلات", menu: "القائمة", promocion: "إلى ماذا يتحول بيدقك؟", blancas: "الأبيض", negras: "الأسود", creando: "جارٍ إنشاء الغرفة...", comparte: "شارك الرمز {c} وانتظر خصمك...", codigo6: "الرمز من 6 خانات.", conectando: "جارٍ الاتصال...", noSala: "لم أجد هذه الغرفة. تحقق من الرمز وأن غرفة صديقك مفتوحة.", rivalConectado: "اتصل الخصم!", conectado: "تم الاتصال!", llena: "هذه الغرفة فيها لاعبان بالفعل.", rivalRindio: "استسلم خصمك. لقد فزت! 🏆", mateGano: "كش مات! لقد فزت 🏆", matePerdio: "كش مات. خسرت هذه المرة.", empate: "تعادل 🤝", jaque: "كش!", teToca: "دورك.", turnoRival: "دور الخصم...", teRendiste: "لقد استسلمت. في المرة القادمة!", rival: "الخصم", robot: "روبوت", pensando: "الروبوت يفكر...", cargandoRobot: "جارٍ إيقاظ الروبوت..." }
+  es: { nombre: "Español", sub: "Juega en línea con un amigo o contra el robot.", crear: "♟️ Crear sala", notaCrear: "Juegas con blancas y recibes un código para tu amigo.", oUnete: "o únete con un código", unirse: "Unirse", paso1: "Crea la sala", paso2: "Manda el código", paso3: "¡A jugar!", robotTitulo: "🤖 Jugar contra el robot", novato: "Novato", intermedio: "Intermedio", dificil: "Difícil", idioma: "Idioma", sala: "Sala", copiar: "Copiar", eres: "Eres", rendirse: "Rendirse", revancha: "Revancha", jugadas: "Jugadas", menu: "Menú", promocion: "¿En qué se convierte tu peón?", blancas: "Blancas", negras: "Negras", creando: "Creando sala...", comparte: "Comparte el código {c} y espera a tu rival...", codigo6: "El código tiene 6 letras.", conectando: "Conectando...", noSala: "No encuentro esa sala. Revisa el código y que tu amigo tenga la sala abierta.", rivalConectado: "¡Rival conectado!", conectado: "¡Conectado!", llena: "Esa sala ya tiene dos jugadores.", rivalRindio: "Tu rival se rindió. ¡Ganaste! 🏆", mateGano: "¡Jaque mate! Ganaste 🏆", matePerdio: "Jaque mate. Perdiste esta vez.", empate: "Empate 🤝", jaque: "¡Jaque!", teToca: "Te toca mover.", turnoRival: "Turno de tu rival...", teRendiste: "Te rendiste. ¡La próxima será!", rival: "Rival", robot: "Robot", pensando: "El robot está pensando...", cargandoRobot: "Despertando al robot...", ganaste: "¡GANASTE!", perdiste: "Perdiste", tablas: "¡TABLAS!", porMate: "por jaque mate", rivalSeRindio: "tu rival se rindió", teRendisteSub: "te rendiste", ahogado: "por rey ahogado", repeticion: "por repetición", material: "por material insuficiente", regla50: "por la regla de 50 jugadas" },
+  en: { nombre: "English", sub: "Play online with a friend or against the bot.", crear: "♟️ Create room", notaCrear: "You play white and get a code for your friend.", oUnete: "or join with a code", unirse: "Join", paso1: "Create the room", paso2: "Send the code", paso3: "Play!", robotTitulo: "🤖 Play against the bot", novato: "Beginner", intermedio: "Intermediate", dificil: "Hard", idioma: "Language", sala: "Room", copiar: "Copy", eres: "You are", rendirse: "Resign", revancha: "Rematch", jugadas: "Moves", menu: "Menu", promocion: "What should your pawn become?", blancas: "White", negras: "Black", creando: "Creating room...", comparte: "Share the code {c} and wait for your opponent...", codigo6: "The code has 6 characters.", conectando: "Connecting...", noSala: "Can't find that room. Check the code and that your friend has the room open.", rivalConectado: "Opponent connected!", conectado: "Connected!", llena: "That room already has two players.", rivalRindio: "Your opponent resigned. You win! 🏆", mateGano: "Checkmate! You win 🏆", matePerdio: "Checkmate. You lost this time.", empate: "Draw 🤝", jaque: "Check!", teToca: "Your move.", turnoRival: "Opponent's turn...", teRendiste: "You resigned. Next time!", rival: "Opponent", robot: "Bot", pensando: "The bot is thinking...", cargandoRobot: "Waking up the bot...", ganaste: "YOU WIN!", perdiste: "You lost", tablas: "DRAW!", porMate: "by checkmate", rivalSeRindio: "your opponent resigned", teRendisteSub: "you resigned", ahogado: "by stalemate", repeticion: "by repetition", material: "by insufficient material", regla50: "by the 50-move rule" },
+  pt: { nombre: "Português", sub: "Jogue online com um amigo ou contra o robô.", crear: "♟️ Criar sala", notaCrear: "Você joga de brancas e recebe um código para seu amigo.", oUnete: "ou entre com um código", unirse: "Entrar", paso1: "Crie a sala", paso2: "Envie o código", paso3: "Jogue!", robotTitulo: "🤖 Jogar contra o robô", novato: "Iniciante", intermedio: "Intermediário", dificil: "Difícil", idioma: "Idioma", sala: "Sala", copiar: "Copiar", eres: "Você é", rendirse: "Desistir", revancha: "Revanche", jugadas: "Lances", menu: "Menu", promocion: "Em que seu peão se transforma?", blancas: "Brancas", negras: "Pretas", creando: "Criando sala...", comparte: "Compartilhe o código {c} e espere seu adversário...", codigo6: "O código tem 6 caracteres.", conectando: "Conectando...", noSala: "Não encontrei essa sala. Confira o código e se seu amigo está com a sala aberta.", rivalConectado: "Adversário conectado!", conectado: "Conectado!", llena: "Essa sala já tem dois jogadores.", rivalRindio: "Seu adversário desistiu. Você venceu! 🏆", mateGano: "Xeque-mate! Você venceu 🏆", matePerdio: "Xeque-mate. Você perdeu desta vez.", empate: "Empate 🤝", jaque: "Xeque!", teToca: "Sua vez.", turnoRival: "Vez do adversário...", teRendiste: "Você desistiu. Na próxima!", rival: "Adversário", robot: "Robô", pensando: "O robô está pensando...", cargandoRobot: "Acordando o robô...", ganaste: "VOCÊ VENCEU!", perdiste: "Você perdeu", tablas: "EMPATE!", porMate: "por xeque-mate", rivalSeRindio: "seu adversário desistiu", teRendisteSub: "você desistiu", ahogado: "por afogamento", repeticion: "por repetição", material: "por material insuficiente", regla50: "pela regra dos 50 lances" },
+  fr: { nombre: "Français", sub: "Joue en ligne avec un ami ou contre le robot.", crear: "♟️ Créer une salle", notaCrear: "Tu joues les blancs et tu reçois un code pour ton ami.", oUnete: "ou rejoins avec un code", unirse: "Rejoindre", paso1: "Crée la salle", paso2: "Envoie le code", paso3: "Joue !", robotTitulo: "🤖 Jouer contre le robot", novato: "Débutant", intermedio: "Intermédiaire", dificil: "Difficile", idioma: "Langue", sala: "Salle", copiar: "Copier", eres: "Tu es", rendirse: "Abandonner", revancha: "Revanche", jugadas: "Coups", menu: "Menu", promocion: "En quoi se transforme ton pion ?", blancas: "Blancs", negras: "Noirs", creando: "Création de la salle...", comparte: "Partage le code {c} et attends ton adversaire...", codigo6: "Le code a 6 caractères.", conectando: "Connexion...", noSala: "Salle introuvable. Vérifie le code et que ton ami a la salle ouverte.", rivalConectado: "Adversaire connecté !", conectado: "Connecté !", llena: "Cette salle a déjà deux joueurs.", rivalRindio: "Ton adversaire a abandonné. Tu as gagné ! 🏆", mateGano: "Échec et mat ! Tu as gagné 🏆", matePerdio: "Échec et mat. Tu as perdu cette fois.", empate: "Nulle 🤝", jaque: "Échec !", teToca: "À toi de jouer.", turnoRival: "Au tour de l'adversaire...", teRendiste: "Tu as abandonné. La prochaine fois !", rival: "Adversaire", robot: "Robot", pensando: "Le robot réfléchit...", cargandoRobot: "Le robot se réveille...", ganaste: "TU AS GAGNÉ !", perdiste: "Tu as perdu", tablas: "NULLE !", porMate: "par échec et mat", rivalSeRindio: "ton adversaire a abandonné", teRendisteSub: "tu as abandonné", ahogado: "par pat", repeticion: "par répétition", material: "par matériel insuffisant", regla50: "par la règle des 50 coups" },
+  de: { nombre: "Deutsch", sub: "Spiele online mit einem Freund oder gegen den Bot.", crear: "♟️ Raum erstellen", notaCrear: "Du spielst Weiß und bekommst einen Code für deinen Freund.", oUnete: "oder mit Code beitreten", unirse: "Beitreten", paso1: "Raum erstellen", paso2: "Code senden", paso3: "Spielen!", robotTitulo: "🤖 Gegen den Bot spielen", novato: "Anfänger", intermedio: "Mittel", dificil: "Schwer", idioma: "Sprache", sala: "Raum", copiar: "Kopieren", eres: "Du bist", rendirse: "Aufgeben", revancha: "Revanche", jugadas: "Züge", menu: "Menü", promocion: "Wozu wird dein Bauer?", blancas: "Weiß", negras: "Schwarz", creando: "Raum wird erstellt...", comparte: "Teile den Code {c} und warte auf deinen Gegner...", codigo6: "Der Code hat 6 Zeichen.", conectando: "Verbinde...", noSala: "Raum nicht gefunden. Prüfe den Code und ob dein Freund den Raum offen hat.", rivalConectado: "Gegner verbunden!", conectado: "Verbunden!", llena: "Dieser Raum hat schon zwei Spieler.", rivalRindio: "Dein Gegner hat aufgegeben. Du gewinnst! 🏆", mateGano: "Schachmatt! Du gewinnst 🏆", matePerdio: "Schachmatt. Diesmal verloren.", empate: "Remis 🤝", jaque: "Schach!", teToca: "Du bist dran.", turnoRival: "Gegner ist dran...", teRendiste: "Du hast aufgegeben. Nächstes Mal!", rival: "Gegner", robot: "Bot", pensando: "Der Bot denkt nach...", cargandoRobot: "Bot wird geweckt...", ganaste: "GEWONNEN!", perdiste: "Verloren", tablas: "REMIS!", porMate: "durch Schachmatt", rivalSeRindio: "dein Gegner hat aufgegeben", teRendisteSub: "du hast aufgegeben", ahogado: "durch Patt", repeticion: "durch Wiederholung", material: "durch ungenügendes Material", regla50: "durch die 50-Züge-Regel" },
+  it: { nombre: "Italiano", sub: "Gioca online con un amico o contro il robot.", crear: "♟️ Crea stanza", notaCrear: "Giochi con il bianco e ricevi un codice per il tuo amico.", oUnete: "o entra con un codice", unirse: "Entra", paso1: "Crea la stanza", paso2: "Invia il codice", paso3: "Gioca!", robotTitulo: "🤖 Gioca contro il robot", novato: "Principiante", intermedio: "Intermedio", dificil: "Difficile", idioma: "Lingua", sala: "Stanza", copiar: "Copia", eres: "Sei", rendirse: "Abbandona", revancha: "Rivincita", jugadas: "Mosse", menu: "Menu", promocion: "In cosa si trasforma il tuo pedone?", blancas: "Bianco", negras: "Nero", creando: "Creazione stanza...", comparte: "Condividi il codice {c} e aspetta il tuo avversario...", codigo6: "Il codice ha 6 caratteri.", conectando: "Connessione...", noSala: "Stanza non trovata. Controlla il codice e che il tuo amico abbia la stanza aperta.", rivalConectado: "Avversario connesso!", conectado: "Connesso!", llena: "Questa stanza ha già due giocatori.", rivalRindio: "Il tuo avversario ha abbandonato. Hai vinto! 🏆", mateGano: "Scacco matto! Hai vinto 🏆", matePerdio: "Scacco matto. Hai perso questa volta.", empate: "Patta 🤝", jaque: "Scacco!", teToca: "Tocca a te.", turnoRival: "Turno dell'avversario...", teRendiste: "Hai abbandonato. Alla prossima!", rival: "Avversario", robot: "Robot", pensando: "Il robot sta pensando...", cargandoRobot: "Sveglio il robot...", ganaste: "HAI VINTO!", perdiste: "Hai perso", tablas: "PATTA!", porMate: "per scacco matto", rivalSeRindio: "il tuo avversario ha abbandonato", teRendisteSub: "hai abbandonato", ahogado: "per stallo", repeticion: "per ripetizione", material: "per materiale insufficiente", regla50: "per la regola delle 50 mosse" },
+  ru: { nombre: "Русский", sub: "Играй онлайн с другом или против робота.", crear: "♟️ Создать комнату", notaCrear: "Ты играешь белыми и получаешь код для друга.", oUnete: "или войди по коду", unirse: "Войти", paso1: "Создай комнату", paso2: "Отправь код", paso3: "Играй!", robotTitulo: "🤖 Играть против робота", novato: "Новичок", intermedio: "Средний", dificil: "Сложный", idioma: "Язык", sala: "Комната", copiar: "Копировать", eres: "Ты", rendirse: "Сдаться", revancha: "Реванш", jugadas: "Ходы", menu: "Меню", promocion: "В кого превратится пешка?", blancas: "Белые", negras: "Чёрные", creando: "Создаём комнату...", comparte: "Отправь код {c} и жди соперника...", codigo6: "В коде 6 символов.", conectando: "Подключение...", noSala: "Комната не найдена. Проверь код и что у друга открыта комната.", rivalConectado: "Соперник подключился!", conectado: "Подключено!", llena: "В этой комнате уже два игрока.", rivalRindio: "Соперник сдался. Ты победил! 🏆", mateGano: "Мат! Ты победил 🏆", matePerdio: "Мат. В этот раз ты проиграл.", empate: "Ничья 🤝", jaque: "Шах!", teToca: "Твой ход.", turnoRival: "Ход соперника...", teRendiste: "Ты сдался. В следующий раз!", rival: "Соперник", robot: "Робот", pensando: "Робот думает...", cargandoRobot: "Будим робота...", ganaste: "ТЫ ПОБЕДИЛ!", perdiste: "Ты проиграл", tablas: "НИЧЬЯ!", porMate: "матом", rivalSeRindio: "соперник сдался", teRendisteSub: "ты сдался", ahogado: "пат", repeticion: "повторение позиции", material: "недостаточно материала", regla50: "правило 50 ходов" },
+  zh: { nombre: "中文", sub: "和朋友在线对弈，或挑战机器人。", crear: "♟️ 创建房间", notaCrear: "你执白棋，并获得一个给朋友的代码。", oUnete: "或用代码加入", unirse: "加入", paso1: "创建房间", paso2: "发送代码", paso3: "开始下棋！", robotTitulo: "🤖 挑战机器人", novato: "新手", intermedio: "中级", dificil: "困难", idioma: "语言", sala: "房间", copiar: "复制", eres: "你是", rendirse: "认输", revancha: "再来一局", jugadas: "着法", menu: "菜单", promocion: "你的兵要升变成什么？", blancas: "白方", negras: "黑方", creando: "正在创建房间...", comparte: "分享代码 {c}，等待对手...", codigo6: "代码为 6 个字符。", conectando: "正在连接...", noSala: "找不到该房间。请检查代码，并确认朋友的房间已打开。", rivalConectado: "对手已连接！", conectado: "已连接！", llena: "该房间已有两名玩家。", rivalRindio: "对手认输了。你赢了！🏆", mateGano: "将死！你赢了 🏆", matePerdio: "被将死。这次输了。", empate: "和棋 🤝", jaque: "将军！", teToca: "轮到你走。", turnoRival: "对手回合...", teRendiste: "你认输了。下次加油！", rival: "对手", robot: "机器人", pensando: "机器人正在思考...", cargandoRobot: "正在唤醒机器人...", ganaste: "你赢了！", perdiste: "你输了", tablas: "和棋！", porMate: "将死", rivalSeRindio: "对手认输", teRendisteSub: "你认输了", ahogado: "逼和", repeticion: "重复局面", material: "子力不足", regla50: "五十步规则" },
+  hi: { nombre: "हिन्दी", sub: "दोस्त के साथ ऑनलाइन खेलें या रोबोट के खिलाफ।", crear: "♟️ कमरा बनाएँ", notaCrear: "आप सफ़ेद से खेलेंगे और दोस्त के लिए कोड मिलेगा।", oUnete: "या कोड से जुड़ें", unirse: "जुड़ें", paso1: "कमरा बनाएँ", paso2: "कोड भेजें", paso3: "खेलें!", robotTitulo: "🤖 रोबोट के खिलाफ खेलें", novato: "नौसिखिया", intermedio: "मध्यम", dificil: "कठिन", idioma: "भाषा", sala: "कमरा", copiar: "कॉपी", eres: "आप हैं", rendirse: "हार मानें", revancha: "फिर से खेलें", jugadas: "चालें", menu: "मेन्यू", promocion: "आपका प्यादा क्या बनेगा?", blancas: "सफ़ेद", negras: "काला", creando: "कमरा बन रहा है...", comparte: "कोड {c} भेजें और विरोधी का इंतज़ार करें...", codigo6: "कोड में 6 अक्षर हैं।", conectando: "जुड़ रहा है...", noSala: "कमरा नहीं मिला। कोड जाँचें और देखें कि दोस्त का कमरा खुला है।", rivalConectado: "विरोधी जुड़ गया!", conectado: "जुड़ गए!", llena: "इस कमरे में पहले से दो खिलाड़ी हैं।", rivalRindio: "विरोधी ने हार मान ली। आप जीते! 🏆", mateGano: "शह और मात! आप जीते 🏆", matePerdio: "शह और मात। इस बार आप हारे।", empate: "ड्रॉ 🤝", jaque: "शह!", teToca: "आपकी चाल।", turnoRival: "विरोधी की बारी...", teRendiste: "आपने हार मानी। अगली बार!", rival: "विरोधी", robot: "रोबोट", pensando: "रोबोट सोच रहा है...", cargandoRobot: "रोबोट जाग रहा है...", ganaste: "आप जीते!", perdiste: "आप हारे", tablas: "ड्रॉ!", porMate: "शह और मात से", rivalSeRindio: "विरोधी ने हार मानी", teRendisteSub: "आपने हार मानी", ahogado: "स्टेलमेट से", repeticion: "दोहराव से", material: "अपर्याप्त मोहरों से", regla50: "50 चालों के नियम से" },
+  ar: { nombre: "العربية", sub: "العب عبر الإنترنت مع صديق أو ضد الروبوت.", crear: "♟️ إنشاء غرفة", notaCrear: "تلعب بالأبيض وتحصل على رمز لصديقك.", oUnete: "أو انضم برمز", unirse: "انضمام", paso1: "أنشئ الغرفة", paso2: "أرسل الرمز", paso3: "العب!", robotTitulo: "🤖 العب ضد الروبوت", novato: "مبتدئ", intermedio: "متوسط", dificil: "صعب", idioma: "اللغة", sala: "الغرفة", copiar: "نسخ", eres: "أنت", rendirse: "استسلام", revancha: "مباراة ثأرية", jugadas: "النقلات", menu: "القائمة", promocion: "إلى ماذا يتحول بيدقك؟", blancas: "الأبيض", negras: "الأسود", creando: "جارٍ إنشاء الغرفة...", comparte: "شارك الرمز {c} وانتظر خصمك...", codigo6: "الرمز من 6 خانات.", conectando: "جارٍ الاتصال...", noSala: "لم أجد هذه الغرفة. تحقق من الرمز وأن غرفة صديقك مفتوحة.", rivalConectado: "اتصل الخصم!", conectado: "تم الاتصال!", llena: "هذه الغرفة فيها لاعبان بالفعل.", rivalRindio: "استسلم خصمك. لقد فزت! 🏆", mateGano: "كش مات! لقد فزت 🏆", matePerdio: "كش مات. خسرت هذه المرة.", empate: "تعادل 🤝", jaque: "كش!", teToca: "دورك.", turnoRival: "دور الخصم...", teRendiste: "لقد استسلمت. في المرة القادمة!", rival: "الخصم", robot: "روبوت", pensando: "الروبوت يفكر...", cargandoRobot: "جارٍ إيقاظ الروبوت...", ganaste: "لقد فزت!", perdiste: "لقد خسرت", tablas: "تعادل!", porMate: "بكش مات", rivalSeRindio: "استسلم خصمك", teRendisteSub: "لقد استسلمت", ahogado: "بالجمود", repeticion: "بالتكرار", material: "لعدم كفاية القطع", regla50: "بقاعدة الخمسين نقلة" }
 };
 let idioma = (() => {
   try { const g = localStorage.getItem("idioma"); if (g && TEXTOS[g]) return g; } catch {}
@@ -296,14 +296,33 @@ function recibirMensaje(m) {
     seleccion = null;
     despuesDeJugar();
   } else if (m.tipo === "rendicion") {
-    terminar(t("rivalRindio"));
+    terminar("gane", "rivalSeRindio");
   } else if (m.tipo === "revancha") {
     nuevaPartida(false);
   }
 }
 
 // ---------- 4. Dibujar el tablero ----------
-function dibujarTablero() {
+// posición de una casilla en la pantalla (columna y fila de 0 a 7)
+function posPantalla(casilla) {
+  const c = "abcdefgh".indexOf(casilla[0]), f = Number(casilla[1]);
+  return miColor === "b" ? [7 - c, f - 1] : [c, 8 - f];
+}
+// Deslizar una pieza desde "desde" hasta "hasta", como en chess.com
+function deslizar(desde, hasta) {
+  const img = document.querySelector('#tablero [data-casilla="' + hasta + '"] .pieza');
+  if (!img) return;
+  const lado = $("tablero").clientWidth / 8;
+  const [x1, y1] = posPantalla(desde), [x2, y2] = posPantalla(hasta);
+  img.style.transition = "none";
+  img.style.transform = `translate(${(x1 - x2) * lado}px, ${(y1 - y2) * lado}px)`;
+  img.style.zIndex = 5;
+  img.getBoundingClientRect(); // obliga al navegador a "ver" la posición inicial
+  img.style.transition = "transform 0.18s ease-out";
+  img.style.transform = "translate(0, 0)";
+}
+
+function dibujarTablero(animar = false) {
   const tablero = $("tablero");
   tablero.innerHTML = "";
   const filas = miColor === "b" ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
@@ -318,6 +337,7 @@ function dibujarTablero() {
       const div = document.createElement("div");
       const esClara = ("abcdefgh".indexOf(col) + fila) % 2 === 1;
       div.className = "casilla " + (esClara ? "clara" : "oscura");
+      div.dataset.casilla = nombre;
 
       const pieza = juego.get(nombre);
       if (pieza) {
@@ -333,6 +353,13 @@ function dibujarTablero() {
       tablero.appendChild(div);
     }
   }
+  if (animar && ultima) {
+    deslizar(ultima.from, ultima.to);
+    // en el enroque también se desliza la torre
+    const f = ultima.from[1];
+    if (ultima.flags.includes("k")) deslizar("h" + f, "f" + f);
+    if (ultima.flags.includes("q")) deslizar("a" + f, "d" + f);
+  }
 }
 
 // ---------- 5. Cuando el jugador toca una casilla ----------
@@ -342,10 +369,18 @@ function tocarCasilla(nombre) {
 
   const pieza = juego.get(nombre);
   if (seleccion) {
-    const jugadas = juego.moves({ square: seleccion, verbose: true }).filter(m => m.to === nombre);
+    let destino = nombre;
+    // Enroque estilo chess.com: rey seleccionado + tocar tu propia torre
+    const sel = juego.get(seleccion);
+    if (sel && sel.type === "k" && pieza && pieza.type === "r" && pieza.color === miColor) {
+      const enroque = juego.moves({ square: seleccion, verbose: true })
+        .find(m => (m.flags.includes("k") && nombre[0] === "h") || (m.flags.includes("q") && nombre[0] === "a"));
+      if (enroque) destino = enroque.to;
+    }
+    const jugadas = juego.moves({ square: seleccion, verbose: true }).filter(m => m.to === destino);
     if (jugadas.length > 0) {
-      if (jugadas[0].promotion) pedirPromocion(seleccion, nombre);
-      else hacerJugada({ from: seleccion, to: nombre });
+      if (jugadas[0].promotion) pedirPromocion(seleccion, destino);
+      else hacerJugada({ from: seleccion, to: destino });
       return;
     }
   }
@@ -375,27 +410,54 @@ function pedirPromocion(desde, hasta) {
 // ---------- 6. Revisar si la partida terminó ----------
 function despuesDeJugar() {
   sonidoDeJugada();
-  dibujarTablero();
+  dibujarTablero(true);
   actualizarHistorial();
   if (juego.isCheckmate()) {
     const gane = juego.turn() !== miColor;
-    terminar(gane ? t("mateGano") : t("matePerdio"));
-  } else if (juego.isDraw()) {
-    terminar(t("empate"));
+    terminar(gane ? "gane" : "perdi", "porMate");
+  } else if (juego.isDraw() || juego.isStalemate()) {
+    const motivo = juego.isStalemate() ? "ahogado" : juego.isThreefoldRepetition() ? "repeticion"
+      : juego.isInsufficientMaterial() ? "material" : "regla50";
+    terminar("tablas", motivo);
   } else {
     ponerEstado((juego.inCheck() ? t("jaque") + " " : "") + textoTurno());
     if (modoRobot) turnoDelRobot();
   }
 }
 
-function terminar(texto) {
+// Pantalla grande de final: GANASTE / PERDISTE / TABLAS
+function terminar(resultado, motivo) {
   terminada = true;
-  ponerEstado(texto);
+  const titulo = resultado === "gane" ? t("ganaste") : resultado === "perdi" ? t("perdiste") : t("tablas");
+  const emoji = resultado === "gane" ? "🏆" : resultado === "perdi" ? "😔" : "🤝";
+  ponerEstado(emoji + " " + titulo + " · " + t(motivo));
+  $("finalEmoji").textContent = emoji;
+  $("finalTitulo").textContent = titulo;
+  $("finalMotivo").textContent = t(motivo);
+  $("final").className = resultado; // da el color: verde, rojo o gris
+  if (resultado === "gane") confeti();
+  setTimeout(() => $("final").classList.add("visible"), 450);
   $("btnRevancha").classList.remove("oculto");
   $("btnRendirse").classList.add("oculto");
 }
 
+function confeti() {
+  const caja = $("confeti");
+  caja.innerHTML = "";
+  const colores = ["#7fc241", "#f4c430", "#e8574e", "#4aa3df", "#ffffff"];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement("i");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = colores[i % colores.length];
+    p.style.animationDelay = Math.random() * 0.8 + "s";
+    p.style.animationDuration = 1.8 + Math.random() * 1.5 + "s";
+    caja.appendChild(p);
+  }
+  setTimeout(() => (caja.innerHTML = ""), 4000);
+}
+
 function nuevaPartida(avisar) {
+  $("final").className = "oculto";
   juego.reset();
   terminada = false;
   seleccion = null;
@@ -446,10 +508,13 @@ $("btnCopiar").onclick = () => navigator.clipboard?.writeText($("codigoSala").te
 $("btnRendirse").onclick = () => {
   if (terminada || !rival) return;
   enviar({ tipo: "rendicion" });
-  terminar(t("teRendiste"));
+  terminar("perdi", "teRendisteSub");
 };
 $("btnRevancha").onclick = () => nuevaPartida(true);
 $("btnMenu").onclick = () => location.reload(); // volver al menú
+$("finalRevancha").onclick = () => nuevaPartida(true);
+$("finalMenu").onclick = () => location.reload();
+$("finalCerrar").onclick = () => ($("final").className = "oculto");
 for (const nivel of ["novato", "intermedio", "dificil"]) {
   $("robot-" + nivel).onclick = () => { prepararAudio(); jugarContraRobot(nivel); };
 }

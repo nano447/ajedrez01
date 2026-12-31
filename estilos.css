@@ -166,3 +166,33 @@ input {
 .nivel.n3 { background: #d0504a; }
 .idioma { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: -6px 0 14px; color: #b8bfd0; font-size: .9rem; }
 .idioma select { background: #1f2430; color: #f2f2f2; border: 1px solid #4a5268; border-radius: 8px; padding: 6px 8px; font-size: .9rem; }
+
+/* Animación de piezas */
+.casilla .pieza { position: relative; will-change: transform; }
+.jaque { animation: latido 0.8s ease-in-out 2; }
+@keyframes latido { 50% { box-shadow: inset 0 0 0 4px #ff2b2b; } }
+
+/* Pantalla final */
+#final { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0); pointer-events: none; z-index: 50; transition: background .3s; }
+#final.oculto { display: none; }
+#final.visible { background: rgba(0,0,0,.65); pointer-events: auto; }
+.tarjeta-final { position: relative; background: #262b36; border-radius: 18px; padding: 26px 22px 20px;
+  width: min(86vw, 340px); text-align: center; border-top: 8px solid #888;
+  transform: scale(.6); opacity: 0; transition: transform .35s cubic-bezier(.2,1.4,.4,1), opacity .25s; }
+#final.visible .tarjeta-final { transform: scale(1); opacity: 1; }
+#final.gane .tarjeta-final { border-top-color: #7fc241; }
+#final.perdi .tarjeta-final { border-top-color: #e8574e; }
+#final.tablas .tarjeta-final { border-top-color: #b8bfd0; }
+#finalEmoji { font-size: 64px; line-height: 1; }
+#finalTitulo { margin: 8px 0 4px; font-size: 2.1rem; font-weight: 900; letter-spacing: .5px; }
+#final.gane #finalTitulo { color: #7fc241; }
+#final.perdi #finalTitulo { color: #e8574e; }
+#finalMotivo { margin: 0 0 18px; color: #b8bfd0; font-size: 1.05rem; }
+.botones-final { display: flex; gap: 8px; justify-content: center; }
+.cerrar { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: #b8bfd0; font-size: 20px; cursor: pointer; }
+
+/* Confeti */
+#confeti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+#confeti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: caer linear forwards; }
+@keyframes caer { to { transform: translateY(105vh) rotate(720deg); } }
