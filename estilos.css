@@ -322,3 +322,15 @@ button, select, .opcion, .nivel { outline: none; }
 #miniTablero .oscura { box-shadow: 0 0 0 .6px #739552; }
 #miniTablero img { image-rendering: auto; -webkit-user-drag: none; pointer-events: none; }
 .opcion, .nivel, .boton { text-shadow: none; }
+
+/* Barras de jugadores */
+.barra { width: min(92vw, 480px); display: flex; align-items: center; gap: 8px; padding: 6px 4px; min-height: 40px; }
+.barra .avatar { width: 32px; height: 32px; background: #3c3a37; border-radius: 6px; padding: 2px; }
+.barra .nombre { font-weight: 700; font-size: .95rem; white-space: nowrap; }
+.barra .comidas { display: flex; align-items: center; flex-wrap: wrap; margin-inline-start: 4px; }
+.barra .comidas img { width: 18px; height: 18px; margin-inline-end: -5px; }
+.barra .comidas span { margin-inline-start: 9px; font-size: .85rem; color: #bdbbb8; font-weight: 700; }
+.barra.turno .avatar { box-shadow: 0 0 0 2px #81b64c; }
+.boton.peligro { background: #c9372c !important; }
+#promocion { cursor: pointer; }
+#promocion .tarjeta { cursor: default; }
