@@ -253,6 +253,9 @@ input {
 .nivel.n1 { background: #4d8fcc; box-shadow: 0 4px 0 #36709f; }
 .nivel.n2 { background: #d9962a; box-shadow: 0 4px 0 #a8721c; }
 .nivel.n3 { background: #cf4a44; box-shadow: 0 4px 0 #9e3430; }
+.nivel.n4 { background: #6b3fa0; box-shadow: 0 4px 0 #4e2d78; }
+.niveles { flex-wrap: wrap; }
+.niveles .nivel { min-width: calc(50% - 4px); }
 .nivel:active { transform: translateY(2px); }
 #codigoInput { font-size: 1.3rem; letter-spacing: 5px; padding: 12px; }
 
