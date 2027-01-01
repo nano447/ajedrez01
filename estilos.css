@@ -285,3 +285,31 @@ button:focus-visible, select:focus-visible, input:focus-visible, .casilla:focus-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Estilo chess.com ---------- */
+body { background: #302e2b !important; background-image: none !important; }
+header { margin: 8px 0 12px; }
+.logo img { width: 40px; height: 40px; }
+h1 { font-size: 1.7rem; }
+.sub { display: none; }
+.tarjeta, #espera .tarjeta { background: #262421; border: 0; box-shadow: 0 8px 24px rgba(0,0,0,.4); border-radius: 12px; }
+#menu { padding: 16px; max-width: 400px; }
+#miniTablero { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45); margin-bottom: 8px; }
+#miniTablero .clara { background: #ebecd0; }
+#miniTablero .oscura { background: #739552; }
+#miniTablero img { width: 100%; height: 100%; display: block; }
+.opcion { background: #3c3a37; box-shadow: 0 4px 0 #1f1e1c; padding: 14px 16px; border-radius: 10px; }
+.opcion:hover { background: #454340; }
+.opcion.principal { background: #81b64c; box-shadow: 0 5px 0 #45753c; }
+.opcion.principal:hover { background: #a3d160; }
+.opcion.principal small { color: #f1f7e8 !important; }
+.opcion .icono { background: transparent !important; width: 44px; height: 44px; }
+.opcion .icono img { width: 44px; height: 44px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.opcion b { font-size: 1.25rem; font-weight: 800; }
+.opcion .flecha { display: none; }
+.boton, .boton.grande { background: #81b64c; }
+.boton.grande { box-shadow: 0 5px 0 #45753c; font-weight: 800; }
+.boton:hover { background: #a3d160; }
+.boton.chico { background: #3c3a37; }
+input, .codigo-grande { background: #1f1e1c !important; border-color: #3c3a37 !important; }

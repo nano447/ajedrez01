@@ -618,6 +618,19 @@ function ponerLetra(grande) {
 try { ponerLetra(localStorage.getItem("letraGrande") === "1"); } catch {}
 $("btnLetra").onclick = () => ponerLetra(!document.documentElement.classList.contains("letra-grande"));
 
+// Tablerito de adorno en el menú (posición inicial), como en chess.com
+(function dibujarMiniTablero() {
+  const mini = $("miniTablero");
+  const inicio = new Chess();
+  for (const fila of [8, 7, 6, 5, 4, 3, 2, 1]) for (const col of "abcdefgh") {
+    const c = document.createElement("div");
+    c.className = ("abcdefgh".indexOf(col) + fila) % 2 === 1 ? "clara" : "oscura";
+    const p = inicio.get(col + fila);
+    if (p) c.appendChild(imagenPieza(p.color, p.type));
+    mini.appendChild(c);
+  }
+})();
+
 // navegar entre las vistas del menú
 function verVista(id) {
   for (const v of ["vistaPrincipal", "vistaAmigo", "vistaRobot"]) $(v).classList.toggle("oculto", v !== id);
