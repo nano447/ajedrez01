@@ -98,6 +98,9 @@ function traducirPagina() {
 
 // ---------- Robot: Stockfish, uno de los motores de ajedrez más fuertes del mundo ----------
 // Corre dentro de tu teléfono en un "trabajador" aparte, así la página no se congela.
+// Stockfish 19 "lite" (1.9 MB, rapidísimo en el teléfono). Si no carga, usamos el viejo Stockfish 10.
+const SF19_JS = "https://unpkg.com/stockfish@19.0.2/bin/stockfish-19-lite-single.js";
+const SF19_WASM = "https://unpkg.com/stockfish@19.0.2/bin/stockfish-19-lite-single.wasm";
 const URL_STOCKFISH = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
 const NIVELES = {
   novato:     { skill: 0,  profundidad: 1,  azar: 0.35 }, // a veces juega una jugada al azar
@@ -115,12 +118,16 @@ function pararMotor() {
   if (motor) { motor.postMessage("stop"); motor.postMessage("ucinewgame"); }
 }
 
-function crearMotor() {
+function crearMotor(viejo = false) {
   if (motor) return;
   try {
-    const codigo = 'importScripts("' + URL_STOCKFISH + '");';
-    motor = new Worker(URL.createObjectURL(new Blob([codigo], { type: "application/javascript" })));
-    motor.onmessage = (e) => {
+    const codigo = 'importScripts("' + (viejo ? URL_STOCKFISH : SF19_JS) + '");';
+    let url = URL.createObjectURL(new Blob([codigo], { type: "application/javascript" }));
+    if (!viejo) url += "#" + encodeURIComponent(SF19_WASM); // le dice dónde está su archivo .wasm
+    const w = new Worker(url);
+    motor = w;
+    motorListo = false;
+    w.onmessage = (e) => {
       const linea = typeof e.data === "string" ? e.data : "";
       if (linea === "uciok" || linea === "readyok") motorListo = true;
       if (linea.startsWith("bestmove") && pidiendo) {
@@ -128,10 +135,12 @@ function crearMotor() {
         const f = pidiendo; pidiendo = null; f(uci);
       }
     };
-    motor.onerror = () => { motor = null; };
-    motor.postMessage("uci");
-    motor.postMessage("isready");
-  } catch { motor = null; }
+    const cambiarAlViejo = () => { if (motor === w) { w.terminate(); motor = null; if (!viejo) crearMotor(true); } };
+    w.onerror = cambiarAlViejo;
+    if (!viejo) setTimeout(() => { if (motor === w && !motorListo) cambiarAlViejo(); }, 8000); // si no despierta en 8 s
+    w.postMessage("uci");
+    w.postMessage("isready");
+  } catch { motor = null; if (!viejo) crearMotor(true); }
 }
 
 // Plan B: si Stockfish no carga, un robot sencillo que busca la mejor captura
