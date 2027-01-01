@@ -313,3 +313,12 @@ h1 { font-size: 1.7rem; }
 .boton:hover { background: #a3d160; }
 .boton.chico { background: #3c3a37; }
 input, .codigo-grande { background: #1f1e1c !important; border-color: #3c3a37 !important; }
+
+/* Arreglo: sin rayitas ni recuadros borrosos (el bug de la primera versión) */
+* { -webkit-tap-highlight-color: transparent; }
+button, select, .opcion, .nivel { outline: none; }
+#miniTablero { background: #739552; gap: 0; transform: translateZ(0); }
+#miniTablero .clara { box-shadow: 0 0 0 .6px #ebecd0; }   /* tapa las rayitas entre casillas */
+#miniTablero .oscura { box-shadow: 0 0 0 .6px #739552; }
+#miniTablero img { image-rendering: auto; -webkit-user-drag: none; pointer-events: none; }
+.opcion, .nivel, .boton { text-shadow: none; }

@@ -635,7 +635,6 @@ $("btnLetra").onclick = () => ponerLetra(!document.documentElement.classList.con
 function verVista(id) {
   for (const v of ["vistaPrincipal", "vistaAmigo", "vistaRobot"]) $(v).classList.toggle("oculto", v !== id);
   $("estadoMenu").textContent = "";
-  $(id).querySelector("button")?.focus({ preventScroll: true });
 }
 $("irAmigo").onclick = () => verVista("vistaAmigo");
 $("irRobot").onclick = () => verVista("vistaRobot");
